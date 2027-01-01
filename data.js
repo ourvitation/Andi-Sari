@@ -61,11 +61,11 @@ const undangan = {
 };
 
 background: {
-  quote: "assets/foto5.JPG",
-  countdown: "assets/foto7.JPG",
-  event: "assets/foto4.JPG",
-  lokasi: "assets/foto6.JPG",
-  timeline: "assets/foto10.JPG",
-  rsvp: "assets/foto8.JPG",
-  penutup: "assets/foto9.JPG"
+  quote: "assets/foto5.jpg",
+  countdown: "assets/foto7.jpg",
+  event: "assets/foto4.jpg",
+  lokasi: "assets/foto6.jpg",
+  timeline: "assets/foto10.jpg",
+  rsvp: "assets/foto8.jpg",
+  penutup: "assets/foto9.jpg"
 },
