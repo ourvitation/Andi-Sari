@@ -59,3 +59,13 @@ const undangan = {
     { tanggal: "2026-12-20", judul: "Menikah", cerita: "Kami memutuskan untuk bersama selamanya." }
   ]
 };
+
+background: {
+  quote: "assets/foto5.JPG",
+  countdown: "assets/foto7.JPG",
+  event: "assets/foto4.JPG",
+  lokasi: "assets/foto6.JPG",
+  timeline: "assets/foto10.JPG",
+  rsvp: "assets/foto8.JPG",
+  penutup: "assets/foto9.JPG"
+},
