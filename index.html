@@ -1,32 +1,42 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Undangan Pernikahan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- COVER FULLSCREEN -->
   <div class="cover" id="cover">
-    <img id="foto" src="" alt="Foto">
-    <h1 id="nama"></h1>
-    <p id="tanggal"></p>
-    <button id="buka">Buka Undangan</button>
+    <div class="cover-bg" id="coverBg"></div>
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <p class="subtitle">The Wedding Of</p>
+      <h1 id="nama"></h1>
+      <p class="tanggal" id="tanggal"></p>
+      <button id="buka">Buka Undangan</button>
+    </div>
   </div>
 
+  <!-- KONTEN UNDANGAN -->
   <div class="konten" id="konten">
-    <p id="ucapan" class="fade"></p>
-
     <section class="fade">
-      <h2>Lokasi Acara</h2>
-      <p id="lokasi"></p>
-      <a id="maps" target="_blank">Lihat Lokasi</a>
+      <p class="ucapan" id="ucapan"></p>
     </section>
 
     <section class="fade">
       <h2>Menuju Hari Bahagia</h2>
-      <div id="countdown"></div>
+      <div id="countdown" class="countdown"></div>
+    </section>
+
+    <section class="fade">
+      <h2>Lokasi Acara</h2>
+      <div class="card">
+        <p id="lokasi"></p>
+        <a id="maps" target="_blank" class="tombol">Lihat Lokasi</a>
+      </div>
     </section>
 
     <section class="fade" id="galeriSection">
@@ -36,12 +46,12 @@
 
     <section class="fade" id="timelineSection">
       <h2>Cerita Kami</h2>
-      <div id="timeline"></div>
+      <div class="timeline" id="timeline"></div>
     </section>
 
     <section class="fade">
       <h2>RSVP & Ucapan</h2>
-      <p>Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
+      <p class="kecil">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
       <a id="rsvp" target="_blank" class="tombol">Isi Form RSVP</a>
     </section>
 
@@ -50,8 +60,8 @@
 
   <script src="data.js"></script>
   <script>
-    // Isi data dasar
-    document.getElementById('foto').src = undangan.fotoCover;
+    // Data dasar
+    document.getElementById('coverBg').style.backgroundImage = `url(${undangan.fotoCover})`;
     document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
     document.getElementById('ucapan').textContent = undangan.ucapan;
@@ -64,6 +74,7 @@
     undangan.galeri.forEach(src => {
       const img = document.createElement('img');
       img.src = src;
+      img.alt = 'Galeri';
       galeriEl.appendChild(img);
     });
 
@@ -72,7 +83,11 @@
     undangan.timeline.forEach(item => {
       const div = document.createElement('div');
       div.className = 'timeline-item';
-      div.innerHTML = `<strong>${item.judul}</strong><span>${new Date(item.tanggal).toLocaleDateString('id-ID', {year:'numeric', month:'long'})}</span><p>${item.cerita}</p>`;
+      div.innerHTML = `
+        <strong>${item.judul}</strong>
+        <span>${new Date(item.tanggal).toLocaleDateString('id-ID', {year:'numeric', month:'long'})}</span>
+        <p>${item.cerita}</p>
+      `;
       timelineEl.appendChild(div);
     });
 
@@ -83,9 +98,8 @@
       const m = document.getElementById('musik');
       m.src = undangan.musik;
       m.play().catch(()=>{});
-      // trigger animasi
       document.querySelectorAll('.fade').forEach((el, i) => {
-        setTimeout(() => el.classList.add('show'), i * 300);
+        setTimeout(() => el.classList.add('show'), i * 250);
       });
     };
 
