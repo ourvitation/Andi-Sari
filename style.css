@@ -451,3 +451,151 @@ button, .tombol {
   background: linear-gradient(135deg, #d4a373, #c08f5e);
   letter-spacing: 1px;
 }
+
+/* ===== IMMERSIVE / BUKU CERITA ===== */
+
+html, body {
+  height: 100%;
+}
+
+/* Kunci scroll sebelum undangan dibuka */
+body:not(.terbuka) {
+  overflow: hidden;
+}
+
+/* Cover sebagai pintu */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.9s ease;
+}
+.cover.buka {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.cover-content {
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 20px;
+  padding: 32px 28px;
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(2px);
+}
+.cover .kepada {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-top: 16px;
+  opacity: 0.9;
+}
+.cover .tamu {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 6px 0 22px;
+  color: #fff;
+}
+
+/* Buku / scroll-snap */
+.buku {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.buku.aktif { opacity: 1; }
+
+.babak {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  position: relative;
+  scroll-snap-align: start;
+}
+.snap {
+  scroll-snap-type: y proximity;
+}
+
+/* Aktifkan snap saat buku aktif */
+.buku.aktif {
+  scroll-snap-type: y proximity;
+}
+
+/* Reveal bertahap */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Quote */
+.quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #6b5b4d;
+  max-width: 560px;
+  font-style: italic;
+}
+.quote-sumber {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #a08c7a;
+  letter-spacing: 1px;
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  font-size: 1.6rem;
+  color: #d4a373;
+  animation: bounce 1.8s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* Event card */
+.event-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 380px;
+}
+.event-card {
+  background: #fff;
+  border: 1px solid #f0e4d8;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(160,120,80,0.12);
+}
+.event-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #7a5c45;
+  margin-bottom: 6px;
+}
+.event-tgl { font-weight: 500; color: #7a5c45; }
+.event-jam { font-size: 0.9rem; color: #a08c7a; margin: 2px 0 6px; }
+.event-tempat { font-size: 0.9rem; line-height: 1.5; }
+
+/* Penutup */
+.penutup { gap: 8px; }
+.footer-nama {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #7a5c45;
+  margin-top: 6px;
+}
+
+/* Pastikan konten lama tetap rapi di babak */
+.babak h2 { margin-top: 0; }
+.galeri, .timeline, .mempelai-wrap, .countdown { width: 100%; max-width: 560px; }
