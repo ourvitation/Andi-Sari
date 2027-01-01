@@ -34,7 +34,7 @@ const undangan = {
   ],
   musik: "assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
-  rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
+  rsvpLink: "https://docs.google.com/forms/d/e/1FAIpQLSedMJtg32ZERfdJW2R5NwOw68mlAQW_uXcOzLnNf-2ph4o7mw/viewform?usp=publish-editor",
   timeline: [
     { tanggal: "2023-06-01", judul: "Pertama Bertemu", cerita: "Kami bertemu di kampus..." },
     { tanggal: "2024-01-15", judul: "Mulai Menjalin", cerita: "Setelah setahun berteman..." },
