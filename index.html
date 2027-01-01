@@ -8,16 +8,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- ORNAMEN SUDUT & BUNGA JATUH -->
   <div class="corner corner-tl">❧</div>
   <div class="corner corner-tr">❧</div>
   <div class="corner corner-bl">❧</div>
   <div class="corner corner-br">❧</div>
   <div class="petals" id="petals"></div>
-  <!-- ORNAMEN ATAS -->
-  <div class="ornamen-top">❦</div>
 
-  <!-- COVER FULLSCREEN -->
+  <!-- COVER / PINTU -->
   <div class="cover" id="cover">
     <div class="cover-bg" id="coverBg"></div>
     <div class="cover-overlay"></div>
@@ -25,81 +22,106 @@
       <p class="subtitle">The Wedding Of</p>
       <h1 id="nama"></h1>
       <p class="tanggal" id="tanggal"></p>
+      <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <p class="tamu" id="tamu">Tamu Undangan</p>
       <button id="buka">Buka Undangan</button>
     </div>
   </div>
 
-  <!-- KONTEN UNDANGAN -->
-  <div class="konten" id="konten">
-    <div class="ornamen-divider">✦ ❦ ✦</div>
-
-    <section class="fade">
-      <p class="ucapan" id="ucapan"></p>
+  <!-- ISI UNDANGAN (BUKU CERITA) -->
+  <main class="buku" id="buku">
+    <!-- BAB 1: QUOTE -->
+    <section class="babak snap">
+      <div class="reveal">
+        <p class="quote" id="quote"></p>
+        <p class="quote-sumber" id="quoteSumber"></p>
+      </div>
+      <div class="scroll-hint">⌄</div>
     </section>
 
-    <!-- PERKENALAN MEMPELAI -->
-    <section class="fade">
-      <h2>Mempelai</h2>
-      <p class="kecil">Dengan penuh rasa syukur, kami memperkenalkan</p>
+    <!-- BAB 2: MEMPELAI -->
+    <section class="babak snap">
+      <h2 class="reveal">Mempelai</h2>
       <div class="mempelai-wrap" id="mempelai"></div>
     </section>
 
-    <!-- COUNTDOWN -->
-    <section class="fade">
-      <h2>Menuju Hari Bahagia</h2>
-      <div id="countdown" class="countdown"></div>
+    <!-- BAB 3: COUNTDOWN -->
+    <section class="babak snap">
+      <h2 class="reveal">Menuju Hari Bahagia</h2>
+      <div id="countdown" class="countdown reveal"></div>
     </section>
 
-    <!-- LOKASI -->
-    <section class="fade">
-      <h2>Lokasi Acara</h2>
-      <div class="card">
+    <!-- BAB 4: EVENT -->
+    <section class="babak snap">
+      <h2 class="reveal">Rangkaian Acara</h2>
+      <div class="event-wrap" id="event"></div>
+    </section>
+
+    <!-- BAB 5: LOKASI -->
+    <section class="babak snap">
+      <h2 class="reveal">Lokasi</h2>
+      <div class="card reveal">
         <p id="lokasi"></p>
         <a id="maps" target="_blank" class="tombol">Lihat Lokasi</a>
       </div>
     </section>
 
-    <!-- GALERI -->
-    <section class="fade" id="galeriSection">
-      <h2>Galeri</h2>
-      <div class="galeri" id="galeri"></div>
+    <!-- BAB 6: GALERI -->
+    <section class="babak snap">
+      <h2 class="reveal">Galeri</h2>
+      <div class="galeri reveal" id="galeri"></div>
     </section>
 
-    <!-- TIMELINE -->
-    <section class="fade" id="timelineSection">
-      <h2>Cerita Kami</h2>
+    <!-- BAB 7: CERITA -->
+    <section class="babak snap">
+      <h2 class="reveal">Cerita Kami</h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <!-- RSVP -->
-    <section class="fade">
-      <h2>RSVP & Ucapan</h2>
-      <p class="kecil">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
-      <a id="rsvp" target="_blank" class="tombol">Isi Form RSVP</a>
+    <!-- BAB 8: RSVP -->
+    <section class="babak snap">
+      <h2 class="reveal">RSVP & Ucapan</h2>
+      <p class="kecil reveal">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
+      <a id="rsvp" target="_blank" class="tombol reveal">Isi Form RSVP</a>
     </section>
 
-    <div class="ornamen-divider">✦ ❦ ✦</div>
-    <p class="footer">Terima kasih atas doa dan restu Anda</p>
+    <!-- PENUTUP -->
+    <section class="babak snap penutup">
+      <div class="ornamen-divider reveal">✦ ❦ ✦</div>
+      <p class="footer reveal">Terima kasih atas doa dan restu Anda</p>
+      <p class="footer-nama reveal" id="footerNama"></p>
+    </section>
 
     <audio id="musik" loop></audio>
-  </div>
+  </main>
 
   <script src="data.js"></script>
   <script>
-    // Data dasar
+    // ===== DATA DASAR =====
     document.getElementById('coverBg').style.backgroundImage = `url(${undangan.fotoCover})`;
     document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
+    document.getElementById('footerNama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-    document.getElementById('ucapan').textContent = undangan.ucapan;
     document.getElementById('lokasi').textContent = undangan.lokasi;
     document.getElementById('maps').href = undangan.mapsLink;
     document.getElementById('rsvp').href = undangan.rsvpLink;
 
-        // Mempelai (full background foto)
+    // Quote
+    if (undangan.quote) {
+      document.getElementById('quote').textContent = undangan.quote;
+      document.getElementById('quoteSumber').textContent = undangan.quoteSumber || '';
+    }
+
+    // ===== NAMA TAMU DARI URL (?to=Nama) =====
+    const params = new URLSearchParams(window.location.search);
+    const tamu = params.get('to');
+    if (tamu) document.getElementById('tamu').textContent = decodeURIComponent(tamu);
+
+    // ===== MEMPELAI =====
     const mempelaiEl = document.getElementById('mempelai');
     undangan.mempelai.forEach(m => {
       const div = document.createElement('div');
-      div.className = 'mempelai-card';
+      div.className = 'mempelai-card reveal';
       div.style.backgroundImage = `url(${m.foto})`;
       div.innerHTML = `
         <div class="mempelai-overlay"></div>
@@ -114,20 +136,39 @@
       mempelaiEl.appendChild(div);
     });
 
-    // Galeri
+    // ===== EVENT (jika ada) =====
+    const eventEl = document.getElementById('event');
+    if (undangan.event && eventEl) {
+      undangan.event.forEach(ev => {
+        const div = document.createElement('div');
+        div.className = 'event-card reveal';
+        div.innerHTML = `
+          <h3>${ev.nama}</h3>
+          <p class="event-tgl">${ev.tanggal}</p>
+          <p class="event-jam">${ev.jam}</p>
+          <p class="event-tempat">${ev.tempat}</p>
+        `;
+        eventEl.appendChild(div);
+      });
+    } else if (eventEl) {
+      eventEl.innerHTML = `<div class="card reveal"><p>${undangan.lokasi}</p></div>`;
+    }
+
+    // ===== GALERI =====
     const galeriEl = document.getElementById('galeri');
     undangan.galeri.forEach(src => {
       const img = document.createElement('img');
       img.src = src;
       img.alt = 'Galeri';
+      img.loading = 'lazy';
       galeriEl.appendChild(img);
     });
 
-    // Timeline
+    // ===== TIMELINE =====
     const timelineEl = document.getElementById('timeline');
     undangan.timeline.forEach(item => {
       const div = document.createElement('div');
-      div.className = 'timeline-item';
+      div.className = 'timeline-item reveal';
       div.innerHTML = `
         <strong>${item.judul}</strong>
         <span>${new Date(item.tanggal).toLocaleDateString('id-ID', {year:'numeric', month:'long'})}</span>
@@ -136,23 +177,27 @@
       timelineEl.appendChild(div);
     });
 
-    // Buka undangan
+    // ===== BUKA UNDANGAN (KARTU TERBUKA) =====
     document.getElementById('buka').onclick = () => {
-      document.getElementById('cover').style.display = 'none';
-      document.getElementById('konten').style.display = 'block';
+      const cover = document.getElementById('cover');
+      cover.classList.add('buka');
+      document.body.classList.add('terbuka');
       const m = document.getElementById('musik');
       m.src = undangan.musik;
       m.play().catch(()=>{});
-      document.querySelectorAll('.fade').forEach((el, i) => {
-        setTimeout(() => el.classList.add('show'), i * 250);
-      });
+      // buka kunci scroll setelah animasi
+      setTimeout(() => {
+        document.getElementById('buku').classList.add('aktif');
+        revealAllInView();
+      }, 700);
     };
 
-    // Countdown
+    // ===== COUNTDOWN =====
     const target = new Date(undangan.tanggal).getTime();
     setInterval(() => {
       const diff = target - Date.now();
       const el = document.getElementById('countdown');
+      if (!el) return;
       if (diff <= 0) return el.textContent = 'Acara telah berlangsung';
       const d = Math.floor(diff/86400000);
       const h = Math.floor(diff%86400000/3600000);
@@ -165,7 +210,35 @@
         <div class="cd-item"><span>${s}</span><small>Detik</small></div>
       `;
     }, 1000);
-        // Kelopak bunga jatuh
+
+    // ===== REVEAL SAAT MASUK LAYAR =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function revealAllInView() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('show');
+      });
+    }
+
+    // ===== PARALLAX HALUS =====
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const bg = document.getElementById('coverBg');
+      if (bg && y < window.innerHeight) {
+        bg.style.transform = `scale(1.05) translateY(${y * 0.25}px)`;
+      }
+    }, { passive: true });
+
+    // ===== KELOPAK BUNGA =====
     const petals = document.getElementById('petals');
     for (let i = 0; i < 14; i++) {
       const p = document.createElement('span');
