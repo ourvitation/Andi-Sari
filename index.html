@@ -118,6 +118,18 @@
     const tamu = params.get('to');
     if (tamu) document.getElementById('tamu').textContent = decodeURIComponent(tamu);
 
+    // ===== BACKGROUND PER BABAK =====
+if (undangan.background) {
+  document.querySelectorAll('.babak').forEach(sec => {
+    const key = sec.getAttribute('data-bg');
+    const img = undangan.background[key];
+    if (img) {
+      sec.style.backgroundImage = `url(${img})`;
+      sec.classList.add('ber-bg');
+    }
+  });
+}
+    
     // ===== MEMPELAI =====
     const mempelaiEl = document.getElementById('mempelai');
     undangan.mempelai.forEach(m => {
