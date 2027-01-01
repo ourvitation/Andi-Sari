@@ -9,9 +9,23 @@ const undangan = {
     { label: "The Bride", nama: "Sari Lestari", panggilan: "Sari", anakKe: "Putri Kedua", orangTua: "Bapak Budi & Ibu Rina", foto: "assets/foto2.PNG" }
   ],
   event: [
-    { nama: "Akad Nikah", tanggal: "Sabtu, 20 Desember 2027", jam: "08.00 - 10.00 WIB", tempat: "Masjid Agung, Jakarta" },
-    { nama: "Resepsi", tanggal: "Sabtu, 20 Desember 2027", jam: "11.00 - 15.00 WIB", tempat: "Gedung Serbaguna, Jakarta" }
-  ],
+  {
+    nama: "Akad Nikah",
+    tanggal: "Sabtu, 20 Desember 2027",
+    jam: "08.00 - 10.00 WIB",
+    tempat: "Masjid Istiqlal",
+    alamat: "Jl. Taman Wijaya Kusuma, Ps. Baru, Sawah Besar, Jakarta Pusat 10710",
+    maps: "https://www.google.com/maps/search/?api=1&query=Masjid+Istiqlal+Jakarta"
+  },
+  {
+    nama: "Resepsi",
+    tanggal: "Sabtu, 20 Desember 2027",
+    jam: "11.00 - 15.00 WIB",
+    tempat: "Balai Kartini",
+    alamat: "Jl. Gatot Subroto Kav. 37, Kuningan Timur, Setiabudi, Jakarta Selatan 12950",
+    maps: "https://www.google.com/maps/search/?api=1&query=Balai+Kartini+Jakarta"
+  }
+],
   background: {
     quote: "assets/foto5.jpg",
     countdown: "assets/foto7.jpg",
