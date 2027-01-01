@@ -4,11 +4,11 @@ const undangan = {
   tanggal: "2025-12-20T10:00:00",
   lokasi: "Gedung Serbaguna, Jakarta",
   mapsLink: "https://maps.google.com/?q=Gedung+Serbaguna+Jakarta",
-  fotoCover: "assets/foto1.png",
+  fotoCover: "assets/foto1.PNG",
   galeri: [
-    "assets/foto1.png",
-    "assets/foto2.jpg",
-    "assets/foto3.jpg"
+    "assets/foto1.PNG",
+    "assets/foto2.PNG",
+    "assets/foto3.PNG"
   ],
   musik: "assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
