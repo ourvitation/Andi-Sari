@@ -1,4 +1,4 @@
-# Andi-Sari
+
 const undangan = {
   namaPria: "Andi",
   namaWanita: "Sari",
