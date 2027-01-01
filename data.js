@@ -3,7 +3,6 @@ const undangan = {
   namaWanita: "Sari",
   tanggal: "2027-12-20T10:00:00",
 
-  // BARU: quote pembuka
   quote: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
   quoteSumber: "QS. Ar-Rum: 21",
 
@@ -26,7 +25,6 @@ const undangan = {
     }
   ],
 
-  // BARU: rangkaian acara
   event: [
     {
       nama: "Akad Nikah",
@@ -41,6 +39,17 @@ const undangan = {
       tempat: "Gedung Serbaguna, Jakarta"
     }
   ],
+
+  // Background per babak (mempelai & galeri tidak pakai bg)
+  background: {
+    quote: "assets/foto5.jpg",
+    countdown: "assets/foto7.jpg",
+    event: "assets/foto4.jpg",
+    lokasi: "assets/foto6.jpg",
+    timeline: "assets/foto10.jpg",
+    rsvp: "assets/foto8.jpg",
+    penutup: "assets/foto9.jpg"
+  },
 
   lokasi: "Gedung Serbaguna, Jakarta",
   mapsLink: "https://maps.google.com/?q=Gedung+Serbaguna+Jakarta",
@@ -59,13 +68,3 @@ const undangan = {
     { tanggal: "2026-12-20", judul: "Menikah", cerita: "Kami memutuskan untuk bersama selamanya." }
   ]
 };
-
-background: {
-  quote: "assets/foto5.jpg",
-  countdown: "assets/foto7.jpg",
-  event: "assets/foto4.jpg",
-  lokasi: "assets/foto6.jpg",
-  timeline: "assets/foto10.jpg",
-  rsvp: "assets/foto8.jpg",
-  penutup: "assets/foto9.jpg"
-},
