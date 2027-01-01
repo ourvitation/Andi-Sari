@@ -607,3 +607,70 @@ html.locked, body.locked {
   touch-action: none;
   overscroll-behavior: none;
 }
+
+/* ===== NUANSA LEBIH MASUK ===== */
+
+/* Cover kartu */
+.cover-content {
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 24px;
+  padding: 36px 28px;
+  background: rgba(25,15,8,0.28);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  position: relative;
+}
+.cover-content::before,
+.cover-content::after {
+  content: '❧';
+  position: absolute;
+  font-size: 1.4rem;
+  color: #f0d9c0;
+  opacity: 0.8;
+}
+.cover-content::before { top: 10px; left: 14px; }
+.cover-content::after { bottom: 10px; right: 14px; transform: scaleX(-1); }
+
+#buka {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 4px 14px rgba(212,163,115,0.4); transform: scale(1); }
+  50% { box-shadow: 0 6px 24px rgba(212,163,115,0.7); transform: scale(1.04); }
+}
+
+/* Pemisah babak */
+.babak + .babak::before {
+  content: '✦ ❦ ✦';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #d4a373;
+  font-size: 0.9rem;
+  letter-spacing: 8px;
+  opacity: 0.6;
+}
+
+/* Latar babak selang-seling */
+.babak:nth-child(even) {
+  background: rgba(255,255,255,0.35);
+}
+
+/* Reveal lebih pelan & halus */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Hint scroll lebih hidup */
+.scroll-hint {
+  font-size: 1.8rem;
+  color: #d4a373;
+  animation: bounce 1.6s infinite;
+}
