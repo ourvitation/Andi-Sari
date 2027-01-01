@@ -1,10 +1,30 @@
 const undangan = {
   namaPria: "Andi",
   namaWanita: "Sari",
-  tanggal: "2025-12-20T10:00:00",
+  // Tanggal masa depan biar countdown kelihatan
+  tanggal: "2026-12-20T10:00:00",
+
+  // Perkenalan mempelai
+  mempelai: [
+    {
+      nama: "Andi Pratama",
+      panggilan: "Andi",
+      anakKe: "Putra Pertama",
+      orangTua: "Bapak Ahmad & Ibu Siti",
+      foto: "assets/foto1.PNG"
+    },
+    {
+      nama: "Sari Lestari",
+      panggilan: "Sari",
+      anakKe: "Putri Kedua",
+      orangTua: "Bapak Budi & Ibu Rina",
+      foto: "assets/foto2.PNG"
+    }
+  ],
+
   lokasi: "Gedung Serbaguna, Jakarta",
   mapsLink: "https://maps.google.com/?q=Gedung+Serbaguna+Jakarta",
-  fotoCover: "assets/foto3.JPG",
+  fotoCover: "assets/foto1.PNG",
   galeri: [
     "assets/foto1.PNG",
     "assets/foto2.PNG",
@@ -12,10 +32,10 @@ const undangan = {
   ],
   musik: "assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
-  rsvpLink: "https://docs.google.com/forms/d/e/XXXX/viewform",
+  rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
   timeline: [
     { tanggal: "2023-06-01", judul: "Pertama Bertemu", cerita: "Kami bertemu di kampus..." },
     { tanggal: "2024-01-15", judul: "Mulai Menjalin", cerita: "Setelah setahun berteman..." },
-    { tanggal: "2025-12-20", judul: "Menikah", cerita: "Kami memutuskan untuk bersama selamanya." }
+    { tanggal: "2026-12-20", judul: "Menikah", cerita: "Kami memutuskan untuk bersama selamanya." }
   ]
 };
