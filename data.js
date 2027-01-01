@@ -38,7 +38,7 @@ const undangan = {
   lokasi: "Gedung Serbaguna, Jakarta",
   mapsLink: "https://maps.google.com/?q=Gedung+Serbaguna+Jakarta",
   fotoCover: "assets/foto3.JPG",
-  galeri: ["assets/foto1.PNG", "assets/foto2.PNG", "assets/foto3.JPG"],
+  galeri: ["assets/foto1.PNG", "assets/foto2.PNG", "assets/foto3.JPG", "assets/foto4.jpg" , "assets/foto5.jpg", "assets/foto6.jpg", "assets/foto7.jpg", "assets/foto8.jpg", "assets/foto9.jpg", "assets/foto10.jpg",
   musik: "assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
   rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
