@@ -492,3 +492,144 @@ body.lb-open { overflow: hidden; }
   z-index: 0;
   pointer-events: none;
 }
+/* ============================================
+   TEMA MONO — untuk foto BNW / siluet / dramatis
+   Aktifkan dengan: <body class="locked tema-mono">
+   ============================================ */
+
+body.tema-mono {
+  background-color: #F5F3F0;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(120,115,110,0.08), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(120,115,110,0.08), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(80,75,70,0.025) 0 1px, transparent 1px 4px);
+  color: #3A3A3A;
+}
+
+/* Ornamen sudut: abu netral */
+body.tema-mono .corner { color: #A8A29E; opacity: 0.55; }
+
+/* Kelopak: abu terang, bukan peach */
+body.tema-mono .petal { color: #D9D6D2; opacity: 0.55; }
+
+/* Tombol: charcoal + hover lebih gelap */
+body.tema-mono button,
+body.tema-mono .tombol {
+  background: linear-gradient(135deg, #3A3A3A, #2B2B2B);
+  color: #F5F3F0;
+  letter-spacing: 1.2px;
+}
+body.tema-mono button:hover,
+body.tema-mono .tombol:hover {
+  background: #1f1f1f;
+}
+body.tema-mono #buka {
+  animation: pulseMono 2.2s ease-in-out infinite;
+}
+@keyframes pulseMono {
+  0%,100% { box-shadow: 0 4px 14px rgba(60,60,60,0.35); transform: scale(1); }
+  50% { box-shadow: 0 6px 24px rgba(60,60,60,0.6); transform: scale(1.04); }
+}
+
+/* Cover: overlay lebih netral + bingkai abu */
+body.tema-mono .cover-overlay {
+  background: linear-gradient(to bottom, rgba(20,20,20,0.30), rgba(15,15,15,0.82));
+}
+body.tema-mono .cover-content {
+  border-color: rgba(255,255,255,0.35);
+  background: rgba(20,20,20,0.32);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+body.tema-mono .cover-content::before,
+body.tema-mono .cover-content::after { color: #E8E5E1; }
+body.tema-mono .cover .tamu { color: #FFFFFF; }
+
+/* Overlay babak ber-bg: gelap netral, bukan krem */
+body.tema-mono .babak.ber-bg::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(25,25,25,0.42),
+    rgba(20,20,20,0.58)
+  );
+}
+body.tema-mono .babak.ber-bg::after {
+  background: radial-gradient(circle at center, transparent 50%, rgba(10,10,10,0.5) 100%);
+}
+
+/* Teks di babak ber-bg jadi terang (karena overlay gelap) */
+body.tema-mono .babak.ber-bg h2 {
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+}
+body.tema-mono .babak.ber-bg h2::before,
+body.tema-mono .babak.ber-bg h2::after {
+  color: #E8E5E1;
+}
+body.tema-mono .babak.ber-bg .quote,
+body.tema-mono .babak.ber-bg .quote-sumber,
+body.tema-mono .babak.ber-bg .footer,
+body.tema-mono .babak.ber-bg .footer-nama,
+body.tema-mono .babak.ber-bg .kecil {
+  color: #F2EFEB;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.7);
+}
+
+/* Pemisah babak: abu */
+body.tema-mono .babak + .babak::after { color: #C9C4BE; opacity: 0.55; }
+
+/* Kartu & mempelai & timeline & event: tetap putih/abu, border netral */
+body.tema-mono .card,
+body.tema-mono .event-card,
+body.tema-mono .timeline-item,
+body.tema-mono .cd-item {
+  background: #FFFFFF;
+  border-color: #E2DED9;
+  box-shadow: 0 6px 22px rgba(60,60,60,0.10);
+}
+body.tema-mono .card p,
+body.tema-mono .event-card p,
+body.tema-mono .timeline-item p { color: #3A3A3A; }
+body.tema-mono .event-tgl { color: #2B2B2B; }
+body.tema-mono .event-jam,
+body.tema-mono .event-tempat { color: #7A7570; }
+body.tema-mono .timeline-item strong { color: #2B2B2B; }
+body.tema-mono .timeline::before { background: #D6D1CB; }
+body.tema-mono .timeline-item::before {
+  background: #3A3A3A;
+  box-shadow: 0 0 0 2px #3A3A3A;
+}
+body.tema-mono .cd-item span { color: #2B2B2B; }
+body.tema-mono .cd-item small { color: #8A8580; }
+
+/* Judul babak non-bg (mempelai & galeri) */
+body.tema-mono .babak h2 { color: #2B2B2B; }
+body.tema-mono .babak h2::before,
+body.tema-mono .babak h2::after { color: #8A8580; }
+
+/* Divider penutup */
+body.tema-mono .ornamen-divider { color: #6F6A65; }
+body.tema-mono .ornamen-divider::before,
+body.tema-mono .ornamen-divider::after {
+  background: linear-gradient(to right, transparent, #A8A29E, transparent);
+}
+
+/* Mempelai card: overlay bawah lebih gelap biar teks putih jelas */
+body.tema-mono .mempelai-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(15,15,15,0.9) 0%,
+    rgba(15,15,15,0.55) 40%,
+    rgba(15,15,15,0.1) 100%
+  );
+}
+body.tema-mono .mempelai-label { color: #D9D6D2; }
+body.tema-mono .mempelai-card .panggilan { color: #E8E5E1; }
+
+/* Galeri: sedikit lebih kontras */
+body.tema-mono .galeri img {
+  filter: grayscale(1) contrast(1.05);
+  box-shadow: 0 2px 8px rgba(40,40,40,0.15);
+}
+
+/* Scroll hint */
+body.tema-mono .scroll-hint { color: #6F6A65; }
