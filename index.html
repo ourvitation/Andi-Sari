@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="locked">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body><body class="locked">
   <body class="locked">
   <div class="corner corner-tl">❧</div>
   <div class="corner corner-tr">❧</div>
@@ -180,18 +180,22 @@
 
     // ===== BUKA UNDANGAN (KARTU TERBUKA) =====
     document.getElementById('buka').onclick = () => {
-      const cover = document.getElementById('cover');
-      cover.classList.add('buka');
-      document.body.classList.add('terbuka');
-      const m = document.getElementById('musik');
-      m.src = undangan.musik;
-      m.play().catch(()=>{});
-      // buka kunci scroll setelah animasi
-      setTimeout(() => {
-        document.getElementById('buku').classList.add('aktif');
-        revealAllInView();
-      }, 700);
-    };
+  const cover = document.getElementById('cover');
+  cover.classList.add('buka');
+  document.body.classList.add('terbuka');
+  document.body.classList.remove('locked');
+  document.documentElement.classList.remove('locked');
+  window.scrollTo(0, 0);
+
+  const m = document.getElementById('musik');
+  m.src = undangan.musik;
+  m.play().catch(()=>{});
+
+  setTimeout(() => {
+    document.getElementById('buku').classList.add('aktif');
+    revealAllInView();
+  }, 800);
+};
 
     // ===== COUNTDOWN =====
     const target = new Date(undangan.tanggal).getTime();
