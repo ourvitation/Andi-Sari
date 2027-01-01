@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" id="cover">
+    <img id="foto" src="" alt="Foto">
+    <h1 id="nama"></h1>
+    <p id="tanggal"></p>
+    <button id="buka">Buka Undangan</button>
+  </div>
+
+  <div class="konten" id="konten">
+    <p id="ucapan" class="fade"></p>
+
+    <section class="fade">
+      <h2>Lokasi Acara</h2>
+      <p id="lokasi"></p>
+      <a id="maps" target="_blank">Lihat Lokasi</a>
+    </section>
+
+    <section class="fade">
+      <h2>Menuju Hari Bahagia</h2>
+      <div id="countdown"></div>
+    </section>
+
+    <section class="fade" id="galeriSection">
+      <h2>Galeri</h2>
+      <div class="galeri" id="galeri"></div>
+    </section>
+
+    <section class="fade" id="timelineSection">
+      <h2>Cerita Kami</h2>
+      <div id="timeline"></div>
+    </section>
+
+    <section class="fade">
+      <h2>RSVP & Ucapan</h2>
+      <p>Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
+      <a id="rsvp" target="_blank" class="tombol">Isi Form RSVP</a>
+    </section>
+
+    <audio id="musik" loop></audio>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    // Isi data dasar
+    document.getElementById('foto').src = undangan.fotoCover;
+    document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
+    document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    document.getElementById('ucapan').textContent = undangan.ucapan;
+    document.getElementById('lokasi').textContent = undangan.lokasi;
+    document.getElementById('maps').href = undangan.mapsLink;
+    document.getElementById('rsvp').href = undangan.rsvpLink;
+
+    // Galeri
+    const galeriEl = document.getElementById('galeri');
+    undangan.galeri.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      galeriEl.appendChild(img);
+    });
+
+    // Timeline
+    const timelineEl = document.getElementById('timeline');
+    undangan.timeline.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'timeline-item';
+      div.innerHTML = `<strong>${item.judul}</strong><span>${new Date(item.tanggal).toLocaleDateString('id-ID', {year:'numeric', month:'long'})}</span><p>${item.cerita}</p>`;
+      timelineEl.appendChild(div);
+    });
+
+    // Buka undangan
+    document.getElementById('buka').onclick = () => {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('konten').style.display = 'block';
+      const m = document.getElementById('musik');
+      m.src = undangan.musik;
+      m.play().catch(()=>{});
+      // trigger animasi
+      document.querySelectorAll('.fade').forEach((el, i) => {
+        setTimeout(() => el.classList.add('show'), i * 300);
+      });
+    };
+
+    // Countdown
+    const target = new Date(undangan.tanggal).getTime();
+    setInterval(() => {
+      const diff = target - Date.now();
+      const el = document.getElementById('countdown');
+      if (diff <= 0) return el.textContent = 'Acara telah berlangsung';
+      const d = Math.floor(diff/86400000);
+      const h = Math.floor(diff%86400000/3600000);
+      const m = Math.floor(diff%3600000/60000);
+      el.textContent = `${d} hari ${h} jam ${m} menit`;
+    }, 1000);
+  </script>
+</body>
+</html>
