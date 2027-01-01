@@ -89,17 +89,21 @@
     document.getElementById('maps').href = undangan.mapsLink;
     document.getElementById('rsvp').href = undangan.rsvpLink;
 
-    // Mempelai
+        // Mempelai (full background foto)
     const mempelaiEl = document.getElementById('mempelai');
     undangan.mempelai.forEach(m => {
       const div = document.createElement('div');
       div.className = 'mempelai-card';
+      div.style.backgroundImage = `url(${m.foto})`;
       div.innerHTML = `
-        <img src="${m.foto}" alt="${m.nama}">
-        <h3>${m.nama}</h3>
-        <p class="panggilan">${m.panggilan}</p>
-        <p class="detail">${m.anakKe}</p>
-        <p class="detail">${m.orangTua}</p>
+        <div class="mempelai-overlay"></div>
+        <div class="mempelai-content">
+          <p class="mempelai-label">The Groom / The Bride</p>
+          <h3>${m.nama}</h3>
+          <p class="panggilan">${m.panggilan}</p>
+          <p class="detail">${m.anakKe}</p>
+          <p class="detail">${m.orangTua}</p>
+        </div>
       `;
       mempelaiEl.appendChild(div);
     });
