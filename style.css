@@ -599,3 +599,11 @@ body:not(.terbuka) {
 /* Pastikan konten lama tetap rapi di babak */
 .babak h2 { margin-top: 0; }
 .galeri, .timeline, .mempelai-wrap, .countdown { width: 100%; max-width: 560px; }
+
+/* Kunci scroll total sebelum dibuka (biar iOS Safari juga patuh) */
+html.locked, body.locked {
+  overflow: hidden !important;
+  height: 100vh;
+  touch-action: none;
+  overscroll-behavior: none;
+}
