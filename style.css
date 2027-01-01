@@ -723,3 +723,17 @@ body.tema-mono .event-card {
   color: #F5F3F0;
 }
 .event-maps svg { flex-shrink: 0; }
+/* Link Google Maps: charcoal, bukan biru */
+.event-card a,
+.event-maps,
+.event-maps:visited,
+.event-maps:link {
+  color: #2B2B2B !important;
+  text-decoration: none !important;
+}
+.event-maps:hover,
+.event-maps:active {
+  color: #F5F3F0 !important;
+  background: #2B2B2B !important;
+  text-decoration: none !important;
+}
