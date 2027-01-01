@@ -180,6 +180,7 @@ if (undangan.event && eventEl) {
       img.className = 'galeri-img';
       img.addEventListener('click', () => openLightbox(idx));
       galeriEl.appendChild(img);
+      img.style.transitionDelay = (idx * 0.12) + 's';
     });
 
     const lightbox = document.getElementById('lightbox');
