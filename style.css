@@ -193,7 +193,11 @@ button:hover, .tombol:hover { background: #c08f5e; transform: translateY(-2px); 
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(251,243,234,0.82), rgba(251,243,234,0.9));
+  background: linear-gradient(
+    to bottom,
+    rgba(251,243,234,0.42),
+    rgba(251,243,234,0.55)
+  );
   z-index: 0;
   pointer-events: none;
 }
@@ -467,4 +471,24 @@ body.lb-open { overflow: hidden; }
   .lb-nav { width: 38px; height: 38px; font-size: 1.5rem; }
   .lb-prev { left: 8px; }
   .lb-next { right: 8px; }
+}
+/* Teks di babak ber-bg biar tetap kebaca */
+.babak.ber-bg h2 {
+  color: #4a3f35;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.7);
+}
+.babak.ber-bg .quote,
+.babak.ber-bg .quote-sumber,
+.babak.ber-bg .footer,
+.babak.ber-bg .footer-nama {
+  text-shadow: 0 1px 8px rgba(255,255,255,0.8);
+}
+
+.babak.ber-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 55%, rgba(35,20,10,0.35) 100%);
+  z-index: 0;
+  pointer-events: none;
 }
