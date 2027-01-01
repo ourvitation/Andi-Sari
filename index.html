@@ -7,8 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body><body class="locked">
-  <body class="locked">
+<body class="locked">
   <div class="corner corner-tl">❧</div>
   <div class="corner corner-tr">❧</div>
   <div class="corner corner-bl">❧</div>
@@ -31,7 +30,6 @@
 
   <!-- ISI UNDANGAN (BUKU CERITA) -->
   <main class="buku" id="buku">
-    <!-- BAB 1: QUOTE -->
     <section class="babak snap" data-bg="quote">
       <div class="reveal">
         <p class="quote" id="quote"></p>
@@ -40,25 +38,21 @@
       <div class="scroll-hint">⌄</div>
     </section>
 
-    <!-- BAB 2: MEMPELAI -->
     <section class="babak snap">
       <h2 class="reveal">Mempelai</h2>
       <div class="mempelai-wrap" id="mempelai"></div>
     </section>
 
-    <!-- BAB 3: COUNTDOWN -->
     <section class="babak snap" data-bg="countdown">
       <h2 class="reveal">Menuju Hari Bahagia</h2>
       <div id="countdown" class="countdown reveal"></div>
     </section>
 
-    <!-- BAB 4: EVENT -->
     <section class="babak snap" data-bg="event">
       <h2 class="reveal">Rangkaian Acara</h2>
       <div class="event-wrap" id="event"></div>
     </section>
 
-    <!-- BAB 5: LOKASI -->
     <section class="babak snap" data-bg="lokasi">
       <h2 class="reveal">Lokasi</h2>
       <div class="card reveal">
@@ -67,26 +61,22 @@
       </div>
     </section>
 
-    <!-- BAB 6: GALERI -->
     <section class="babak snap">
       <h2 class="reveal">Galeri</h2>
       <div class="galeri reveal" id="galeri"></div>
     </section>
 
-    <!-- BAB 7: CERITA -->
     <section class="babak snap" data-bg="timeline">
       <h2 class="reveal">Cerita Kami</h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <!-- BAB 8: RSVP -->
     <section class="babak snap" data-bg="rsvp">
       <h2 class="reveal">RSVP & Ucapan</h2>
       <p class="kecil reveal">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
       <a id="rsvp" target="_blank" class="tombol reveal">Isi Form RSVP</a>
     </section>
 
-    <!-- PENUTUP -->
     <section class="babak snap penutup" data-bg="penutup">
       <div class="ornamen-divider reveal">✦ ❦ ✦</div>
       <p class="footer reveal">Terima kasih atas doa dan restu Anda</p>
@@ -95,6 +85,14 @@
 
     <audio id="musik" loop></audio>
   </main>
+
+  <!-- LIGHTBOX GALERI -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <img class="lb-img" id="lbImg" src="" alt="Foto">
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+  </div>
 
   <script src="data.js"></script>
   <script>
@@ -107,29 +105,28 @@
     document.getElementById('maps').href = undangan.mapsLink;
     document.getElementById('rsvp').href = undangan.rsvpLink;
 
-    // Quote
     if (undangan.quote) {
       document.getElementById('quote').textContent = undangan.quote;
       document.getElementById('quoteSumber').textContent = undangan.quoteSumber || '';
     }
 
-    // ===== NAMA TAMU DARI URL (?to=Nama) =====
+    // ===== NAMA TAMU =====
     const params = new URLSearchParams(window.location.search);
     const tamu = params.get('to');
     if (tamu) document.getElementById('tamu').textContent = decodeURIComponent(tamu);
 
     // ===== BACKGROUND PER BABAK =====
-if (undangan.background) {
-  document.querySelectorAll('.babak').forEach(sec => {
-    const key = sec.getAttribute('data-bg');
-    const img = undangan.background[key];
-    if (img) {
-      sec.style.backgroundImage = `url(${img})`;
-      sec.classList.add('ber-bg');
+    if (undangan.background) {
+      document.querySelectorAll('.babak').forEach(sec => {
+        const key = sec.getAttribute('data-bg');
+        const img = undangan.background[key];
+        if (img) {
+          sec.style.backgroundImage = `url(${img})`;
+          sec.classList.add('ber-bg');
+        }
+      });
     }
-  });
-}
-    
+
     // ===== MEMPELAI =====
     const mempelaiEl = document.getElementById('mempelai');
     undangan.mempelai.forEach(m => {
@@ -149,7 +146,7 @@ if (undangan.background) {
       mempelaiEl.appendChild(div);
     });
 
-    // ===== EVENT (jika ada) =====
+    // ===== EVENT =====
     const eventEl = document.getElementById('event');
     if (undangan.event && eventEl) {
       undangan.event.forEach(ev => {
@@ -167,14 +164,59 @@ if (undangan.background) {
       eventEl.innerHTML = `<div class="card reveal"><p>${undangan.lokasi}</p></div>`;
     }
 
-    // ===== GALERI =====
+    // ===== GALERI + LIGHTBOX =====
     const galeriEl = document.getElementById('galeri');
-    undangan.galeri.forEach(src => {
+    undangan.galeri.forEach((src, idx) => {
       const img = document.createElement('img');
       img.src = src;
       img.alt = 'Galeri';
       img.loading = 'lazy';
+      img.className = 'galeri-img';
+      img.addEventListener('click', () => openLightbox(idx));
       galeriEl.appendChild(img);
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let lbIndex = 0;
+
+    function openLightbox(i) {
+      lbIndex = i;
+      lbImg.src = undangan.galeri[lbIndex];
+      lightbox.classList.add('open');
+      document.body.classList.add('lb-open');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('lb-open');
+    }
+    function showSlide(i) {
+      lbIndex = (i + undangan.galeri.length) % undangan.galeri.length;
+      lbImg.classList.add('fade-out');
+      setTimeout(() => {
+        lbImg.src = undangan.galeri[lbIndex];
+        lbImg.classList.remove('fade-out');
+      }, 180);
+    }
+
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lbPrev').onclick = () => showSlide(lbIndex - 1);
+    document.getElementById('lbNext').onclick = () => showSlide(lbIndex + 1);
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) showSlide(lbIndex + 1);
+        else showSlide(lbIndex - 1);
+      }
+    }, { passive: true });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
     });
 
     // ===== TIMELINE =====
@@ -190,26 +232,24 @@ if (undangan.background) {
       timelineEl.appendChild(div);
     });
 
-    // ===== BUKA UNDANGAN (KARTU TERBUKA) =====
-document.getElementById('buka').onclick = () => {
-  const cover = document.getElementById('cover');
-  cover.classList.add('buka');
-  document.body.classList.add('terbuka');
+    // ===== BUKA UNDANGAN =====
+    document.getElementById('buka').onclick = () => {
+      const cover = document.getElementById('cover');
+      cover.classList.add('buka');
+      document.body.classList.add('terbuka');
+      document.body.classList.remove('locked');
+      document.documentElement.classList.remove('locked');
+      window.scrollTo(0, 0);
 
-  // BUKA KUNCI SCROLL
-  document.body.classList.remove('locked');
-  document.documentElement.classList.remove('locked');
-  window.scrollTo(0, 0);
+      const m = document.getElementById('musik');
+      m.src = undangan.musik;
+      m.play().catch(()=>{});
 
-  const m = document.getElementById('musik');
-  m.src = undangan.musik;
-  m.play().catch(()=>{});
-
-  setTimeout(() => {
-    document.getElementById('buku').classList.add('aktif');
-    revealAllInView();
-  }, 800);
-};
+      setTimeout(() => {
+        document.getElementById('buku').classList.add('aktif');
+        revealAllInView();
+      }, 800);
+    };
 
     // ===== COUNTDOWN =====
     const target = new Date(undangan.tanggal).getTime();
@@ -230,12 +270,10 @@ document.getElementById('buka').onclick = () => {
       `;
     }, 1000);
 
-    // ===== REVEAL SAAT MASUK LAYAR =====
+    // ===== REVEAL =====
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('show');
       });
     }, { threshold: 0.2 });
 
@@ -248,7 +286,7 @@ document.getElementById('buka').onclick = () => {
       });
     }
 
-    // ===== PARALLAX HALUS =====
+    // ===== PARALLAX =====
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
       const bg = document.getElementById('coverBg');
