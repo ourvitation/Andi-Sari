@@ -2,44 +2,16 @@ const undangan = {
   namaPria: "Andi",
   namaWanita: "Sari",
   tanggal: "2027-12-20T10:00:00",
-
   quote: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
   quoteSumber: "QS. Ar-Rum: 21",
-
   mempelai: [
-    {
-      label: "The Groom",
-      nama: "Andi Pratama",
-      panggilan: "Andi",
-      anakKe: "Putra Pertama",
-      orangTua: "Bapak Ahmad & Ibu Siti",
-      foto: "assets/foto1.PNG"
-    },
-    {
-      label: "The Bride",
-      nama: "Sari Lestari",
-      panggilan: "Sari",
-      anakKe: "Putri Kedua",
-      orangTua: "Bapak Budi & Ibu Rina",
-      foto: "assets/foto2.PNG"
-    }
+    { label: "The Groom", nama: "Andi Pratama", panggilan: "Andi", anakKe: "Putra Pertama", orangTua: "Bapak Ahmad & Ibu Siti", foto: "assets/foto1.PNG" },
+    { label: "The Bride", nama: "Sari Lestari", panggilan: "Sari", anakKe: "Putri Kedua", orangTua: "Bapak Budi & Ibu Rina", foto: "assets/foto2.PNG" }
   ],
-
   event: [
-    {
-      nama: "Akad Nikah",
-      tanggal: "Sabtu, 20 Desember 2027",
-      jam: "08.00 - 10.00 WIB",
-      tempat: "Masjid Agung, Jakarta"
-    },
-    {
-      nama: "Resepsi",
-      tanggal: "Sabtu, 20 Desember 2027",
-      jam: "11.00 - 15.00 WIB",
-      tempat: "Gedung Serbaguna, Jakarta"
-    }
+    { nama: "Akad Nikah", tanggal: "Sabtu, 20 Desember 2027", jam: "08.00 - 10.00 WIB", tempat: "Masjid Agung, Jakarta" },
+    { nama: "Resepsi", tanggal: "Sabtu, 20 Desember 2027", jam: "11.00 - 15.00 WIB", tempat: "Gedung Serbaguna, Jakarta" }
   ],
-
   background: {
     quote: "assets/foto5.jpg",
     countdown: "assets/foto7.jpg",
@@ -49,15 +21,10 @@ const undangan = {
     rsvp: "assets/foto8.jpg",
     penutup: "assets/foto9.jpg"
   },
-
   lokasi: "Gedung Serbaguna, Jakarta",
   mapsLink: "https://maps.google.com/?q=Gedung+Serbaguna+Jakarta",
   fotoCover: "assets/foto3.JPG",
-  galeri: [
-    "assets/foto1.PNG",
-    "assets/foto2.PNG",
-    "assets/foto3.JPG"
-  ],
+  galeri: ["assets/foto1.PNG", "assets/foto2.PNG", "assets/foto3.JPG"],
   musik: "assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
   rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
