@@ -40,7 +40,6 @@ const undangan = {
     }
   ],
 
-  // Background per babak (mempelai & galeri tidak pakai bg)
   background: {
     quote: "assets/foto5.jpg",
     countdown: "assets/foto7.jpg",
