@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- ORNAMEN ATAS -->
+  <div class="ornamen-top">❦</div>
+
   <!-- COVER FULLSCREEN -->
   <div class="cover" id="cover">
     <div class="cover-bg" id="coverBg"></div>
@@ -22,15 +25,26 @@
 
   <!-- KONTEN UNDANGAN -->
   <div class="konten" id="konten">
+    <div class="ornamen-divider">✦ ❦ ✦</div>
+
     <section class="fade">
       <p class="ucapan" id="ucapan"></p>
     </section>
 
+    <!-- PERKENALAN MEMPELAI -->
+    <section class="fade">
+      <h2>Mempelai</h2>
+      <p class="kecil">Dengan penuh rasa syukur, kami memperkenalkan</p>
+      <div class="mempelai-wrap" id="mempelai"></div>
+    </section>
+
+    <!-- COUNTDOWN -->
     <section class="fade">
       <h2>Menuju Hari Bahagia</h2>
       <div id="countdown" class="countdown"></div>
     </section>
 
+    <!-- LOKASI -->
     <section class="fade">
       <h2>Lokasi Acara</h2>
       <div class="card">
@@ -39,21 +53,27 @@
       </div>
     </section>
 
+    <!-- GALERI -->
     <section class="fade" id="galeriSection">
       <h2>Galeri</h2>
       <div class="galeri" id="galeri"></div>
     </section>
 
+    <!-- TIMELINE -->
     <section class="fade" id="timelineSection">
       <h2>Cerita Kami</h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
+    <!-- RSVP -->
     <section class="fade">
       <h2>RSVP & Ucapan</h2>
       <p class="kecil">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
       <a id="rsvp" target="_blank" class="tombol">Isi Form RSVP</a>
     </section>
+
+    <div class="ornamen-divider">✦ ❦ ✦</div>
+    <p class="footer">Terima kasih atas doa dan restu Anda</p>
 
     <audio id="musik" loop></audio>
   </div>
@@ -68,6 +88,21 @@
     document.getElementById('lokasi').textContent = undangan.lokasi;
     document.getElementById('maps').href = undangan.mapsLink;
     document.getElementById('rsvp').href = undangan.rsvpLink;
+
+    // Mempelai
+    const mempelaiEl = document.getElementById('mempelai');
+    undangan.mempelai.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'mempelai-card';
+      div.innerHTML = `
+        <img src="${m.foto}" alt="${m.nama}">
+        <h3>${m.nama}</h3>
+        <p class="panggilan">${m.panggilan}</p>
+        <p class="detail">${m.anakKe}</p>
+        <p class="detail">${m.orangTua}</p>
+      `;
+      mempelaiEl.appendChild(div);
+    });
 
     // Galeri
     const galeriEl = document.getElementById('galeri');
@@ -112,7 +147,13 @@
       const d = Math.floor(diff/86400000);
       const h = Math.floor(diff%86400000/3600000);
       const m = Math.floor(diff%3600000/60000);
-      el.textContent = `${d} hari ${h} jam ${m} menit`;
+      const s = Math.floor(diff%60000/1000);
+      el.innerHTML = `
+        <div class="cd-item"><span>${d}</span><small>Hari</small></div>
+        <div class="cd-item"><span>${h}</span><small>Jam</small></div>
+        <div class="cd-item"><span>${m}</span><small>Menit</small></div>
+        <div class="cd-item"><span>${s}</span><small>Detik</small></div>
+      `;
     }, 1000);
   </script>
 </body>
