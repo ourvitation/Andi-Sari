@@ -337,3 +337,117 @@ button:hover, .tombol:hover {
   .cd-item { min-width: 60px; padding: 10px; }
   .cd-item span { font-size: 1.1rem; }
 }
+/* ===== SENTUHAN WEDDING ELEGAN ===== */
+
+/* Background kertas + garis emas tipis */
+body {
+  background-color: #fbf3ea;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(212,163,115,0.10), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(212,163,115,0.10), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(212,163,115,0.03) 0 1px, transparent 1px 4px);
+}
+
+/* Bingkai emas tipis di konten */
+.konten {
+  border-left: 1px solid rgba(212,163,115,0.25);
+  border-right: 1px solid rgba(212,163,115,0.25);
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* Ornamen sudut */
+.corner {
+  position: fixed;
+  font-size: 2.2rem;
+  color: #d4a373;
+  opacity: 0.45;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 1;
+}
+.corner-tl { top: 14px; left: 14px; transform: rotate(0deg); }
+.corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+.corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+.corner-br { bottom: 14px; right: 14px; transform: scale(-1); }
+
+/* Divider lebih mewah */
+.ornamen-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #c08f5e;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  margin: 40px 0;
+}
+.ornamen-divider::before,
+.ornamen-divider::after {
+  content: '';
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(to right, transparent, #d4a373, transparent);
+}
+
+/* Judul section lebih wedding */
+.konten h2 {
+  position: relative;
+  display: inline-block;
+  padding: 0 18px;
+}
+.konten h2::before,
+.konten h2::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: #d4a373;
+  opacity: 0.8;
+}
+.konten h2::before { left: 0; }
+.konten h2::after { right: 0; }
+
+/* Kartu sedikit lebih hangat */
+.card, .mempelai-card, .timeline-item, .cd-item {
+  box-shadow: 0 6px 20px rgba(160,120,80,0.12);
+}
+
+/* Kelopak bunga jatuh */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  color: #e8c4a0;
+  opacity: 0.65;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Cover: bingkai lembut */
+.cover-content {
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 20px;
+  padding: 32px 28px;
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(2px);
+}
+
+/* Tombol sedikit lebih mewah */
+button, .tombol {
+  background: linear-gradient(135deg, #d4a373, #c08f5e);
+  letter-spacing: 1px;
+}
