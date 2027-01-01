@@ -15,7 +15,7 @@ const undangan = {
       foto: "assets/foto1.PNG"
     },
     {
-      label: The Bride,
+      label: "The Bride",
       nama: "Sari Lestari",
       panggilan: "Sari",
       anakKe: "Putri Kedua",
