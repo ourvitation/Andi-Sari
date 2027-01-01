@@ -179,10 +179,12 @@
     });
 
     // ===== BUKA UNDANGAN (KARTU TERBUKA) =====
-    document.getElementById('buka').onclick = () => {
+document.getElementById('buka').onclick = () => {
   const cover = document.getElementById('cover');
   cover.classList.add('buka');
   document.body.classList.add('terbuka');
+
+  // BUKA KUNCI SCROLL
   document.body.classList.remove('locked');
   document.documentElement.classList.remove('locked');
   window.scrollTo(0, 0);
