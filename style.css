@@ -674,3 +674,36 @@ html.locked, body.locked {
   color: #d4a373;
   animation: bounce 1.6s infinite;
 }
+/* ===== BACKGROUND PER BABAK ===== */
+.babak {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay lembut supaya teks tetap kebaca */
+.babak.ber-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(251,243,234,0.82),
+    rgba(251,243,234,0.9)
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Semua isi babak di atas overlay */
+.babak > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pemisah babak tetap kelihatan di atas */
+.babak + .babak::before {
+  z-index: 2;
+}
