@@ -145,43 +145,70 @@ button:hover, .tombol:hover {
 .mempelai-wrap {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   align-items: center;
 }
 .mempelai-card {
-  background: #fff;
-  padding: 20px;
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  position: relative;
   width: 100%;
-  max-width: 320px;
+  max-width: 360px;
+  min-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: flex-end;
   border: 1px solid #f0e4d8;
 }
-.mempelai-card img {
-  width: 130px;
-  height: 130px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #d4a373;
-  margin-bottom: 12px;
+.mempelai-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(35,20,10,0.88) 0%,
+    rgba(35,20,10,0.55) 40%,
+    rgba(35,20,10,0.15) 100%
+  );
+  z-index: 1;
+}
+.mempelai-content {
+  position: relative;
+  z-index: 2;
+  padding: 24px 20px;
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.mempelai-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f0d9c0;
+  margin-bottom: 8px;
 }
 .mempelai-card h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.15rem;
-  color: #7a5c45;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
   margin-bottom: 4px;
 }
 .mempelai-card .panggilan {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
-  color: #d4a373;
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  color: #f0d9c0;
+  margin-bottom: 10px;
 }
 .mempelai-card .detail {
   font-size: 0.85rem;
-  color: #8a7a6a;
-  line-height: 1.5;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.6;
 }
 
 /* COUNTDOWN */
