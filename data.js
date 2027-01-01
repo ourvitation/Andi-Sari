@@ -7,6 +7,7 @@ const undangan = {
   // Perkenalan mempelai
   mempelai: [
     {
+      label: "The Groom"
       nama: "Andi Pratama",
       panggilan: "Andi",
       anakKe: "Putra Pertama",
@@ -14,6 +15,7 @@ const undangan = {
       foto: "assets/foto1.PNG"
     },
     {
+      label: The Bride
       nama: "Sari Lestari",
       panggilan: "Sari",
       anakKe: "Putri Kedua",
