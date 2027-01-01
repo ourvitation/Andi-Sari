@@ -8,7 +8,7 @@ const undangan = {
   galeri: [
     "assets/foto1.PNG",
     "assets/foto2.PNG",
-    "assets/foto3.PNG"
+    "assets/foto3.JPG"
   ],
   musik: "assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
