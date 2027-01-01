@@ -93,8 +93,6 @@
     document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('footerNama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-    document.getElementById('lokasi').textContent = undangan.lokasi;
-    document.getElementById('maps').href = undangan.mapsLink;
     document.getElementById('rsvp').href = undangan.rsvpLink;
 
     if (undangan.quote) {
