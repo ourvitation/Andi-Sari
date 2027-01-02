@@ -631,6 +631,80 @@ body.lb-open { overflow: hidden; }
   font-size: 0.68rem; color: #9a948d;
 }
 
+/* ===== WEDDING GIFT — ELEGAN ===== */
+.gift-wrap {
+  width: 100%; max-width: 420px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.gift-desc {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #E8E2D8;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.7);
+}
+.gift-block { display: flex; flex-direction: column; gap: 10px; }
+.gift-label {
+  font-family: 'Cormorant Infant', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #F2EFEB;
+  margin-bottom: 2px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+}
+.gift-card {
+  position: relative;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #E2DED9;
+  border-radius: 2px;
+  padding: 18px 54px 18px 18px;
+  display: flex; flex-direction: column; gap: 3px;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(40,40,40,0.14);
+}
+.gift-bank {
+  font-family: 'Cormorant Infant', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8A8580;
+}
+.gift-nomor {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2B2B2B;
+  letter-spacing: 1px;
+}
+.gift-nama,
+.gift-detail {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  color: #6F6A65;
+  line-height: 1.5;
+}
+.gift-copy {
+  position: absolute; top: 50%; right: 14px;
+  transform: translateY(-50%);
+  width: 34px; height: 34px;
+  border: 1px solid rgba(43,43,43,0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #2B2B2B;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+.gift-copy:hover { background: #2B2B2B; color: #F2F0EC; }
+.gift-copy svg { width: 15px; height: 15px; display: block; }
+.gift-copy.copied { background: #2B2B2B; color: #F2F0EC; }
+
 @media (max-width: 480px) {
   .cover h1 { font-size: 2.2rem; }
   .lb-nav { width: 38px; height: 38px; font-size: 1.5rem; }
