@@ -131,7 +131,11 @@ body:not(.terbuka) { overflow: hidden; }
   position: relative;
   scroll-snap-align: start;
   background-size: cover;
-  background-position: center;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  overflow: hidden;
+  isolation: isolate;
 }
 .babak > * { position: relative; z-index: 1; }
 
@@ -142,10 +146,7 @@ body:not(.terbuka) { overflow: hidden; }
   z-index: 0; pointer-events: none;
 }
 .babak.ber-bg::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(circle at center, transparent 50%, rgba(10,10,10,0.5) 100%);
-  z-index: 0; pointer-events: none;
+  display: none !important;
 }
 .babak.ber-bg h2 { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
 .babak.ber-bg .quote,
@@ -209,13 +210,10 @@ body:not(.terbuka) { overflow: hidden; }
   50% { transform: translateY(8px); opacity: 1; }
 }
 
-/* ===== MEMPELAI DUO ===== */
+/* ===== MEMPELAI ===== */
 .mempelai-duo {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  width: 100%;
-  max-width: 440px;
+  display: flex; flex-direction: column;
+  gap: 28px; width: 100%; max-width: 440px;
 }
 .mempelai-card {
   background: rgba(255,255,255,0.92);
@@ -368,7 +366,6 @@ body:not(.terbuka) { overflow: hidden; }
   scroll-snap-align: center;
   box-sizing: border-box;
 }
-
 .showcase-slide figure {
   position: relative;
   margin: 0;
@@ -380,38 +377,30 @@ body:not(.terbuka) { overflow: hidden; }
   cursor: zoom-in;
   display: flex;
 }
-
 .sc-big { grid-row: 1 / span 2; grid-column: 1; }
 .sc-small-wrap { display: contents; }
 .sc-small { grid-column: 2; }
 .sc-small:nth-child(1) { grid-row: 1; }
 .sc-small:nth-child(2) { grid-row: 2; }
-
+.showcase-slide.sisa-dua { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+.showcase-slide.sisa-dua .sc-big { grid-row: 1; grid-column: auto; }
+.showcase-slide.sisa-satu { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.showcase-slide .sc-full {
+  grid-column: 1; grid-row: 1;
+  position: relative; margin: 0; overflow: hidden;
+  border-radius: 2px; min-height: 0; min-width: 0;
+  display: flex; cursor: zoom-in;
+}
 .showcase-slide img {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   object-fit: cover;
   display: block;
   filter: grayscale(1) contrast(1.06);
   transition: transform 0.5s ease, filter 0.5s ease;
 }
-.showcase-slide img:hover {
-  transform: scale(1.04);
-  filter: grayscale(1) contrast(1.12);
-}
-.showcase-slide figcaption {
-  position: absolute;
-  bottom: 8px;
-  left: 10px;
-  font-family: 'Cormorant Infant', serif;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  color: #fff;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
-  opacity: 0.9;
-}
+.showcase-slide img:hover { transform: scale(1.04); filter: grayscale(1) contrast(1.12); }
 
-/* ===== TIMELINE TENGAH ===== */
+/* ===== TIMELINE ===== */
 .timeline {
   position: relative;
   width: 100%; max-width: 520px;
@@ -531,6 +520,116 @@ body:not(.terbuka) { overflow: hidden; }
 .lb-prev { left: 14px; }
 .lb-next { right: 14px; }
 body.lb-open { overflow: hidden; }
+
+/* ===== RSVP & UCAPAN (Elegan) ===== */
+.rsvp-stats {
+  display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.rsvp-stat {
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #E2DED9;
+  padding: 10px 16px;
+  min-width: 76px;
+  border-radius: 2px;
+  box-shadow: 0 6px 20px rgba(40,40,40,0.08);
+}
+.rsvp-stat strong {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  color: #2B2B2B;
+}
+.rsvp-stat span {
+  font-family: 'Cormorant Infant', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8A8580;
+}
+.rsvp-form {
+  width: 100%; max-width: 380px;
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 0 auto 24px;
+}
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  padding: 12px 14px;
+  border: 1px solid #E2DED9;
+  background: rgba(255,255,255,0.95);
+  color: #2E2C29;
+  border-radius: 0;
+  outline: none;
+}
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus { border-color: #A8A29E; }
+.rsvp-form button.tombol { cursor: pointer; }
+.rsvp-msg {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #F2EFEB;
+  min-height: 1.2em;
+}
+.rsvp-list {
+  width: 100%; max-width: 420px;
+  max-height: 320px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 4px; margin: 0 auto;
+  scrollbar-width: thin;
+}
+.rsvp-list::-webkit-scrollbar { width: 4px; }
+.rsvp-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.4); }
+.rsvp-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #E2DED9;
+  padding: 12px 14px;
+  border-radius: 2px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(40,40,40,0.06);
+}
+.rsvp-avatar {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #2B2B2B;
+  color: #F2F0EC;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.rsvp-body { flex: 1; min-width: 0; }
+.rsvp-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem; font-weight: 500;
+  color: #2B2B2B;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.rsvp-status {
+  font-family: 'Cormorant Infant', serif;
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 2px;
+}
+.rsvp-status.hadir { background: rgba(120,170,120,0.18); color: #3f7a3f; }
+.rsvp-status.tidak-hadir { background: rgba(200,100,100,0.18); color: #a04a4a; }
+.rsvp-status.masih-ragu { background: rgba(200,170,90,0.18); color: #8a6a1a; }
+.rsvp-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem; line-height: 1.5;
+  color: #4E4A47; margin: 4px 0;
+}
+.rsvp-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem; color: #9a948d;
+}
 
 @media (max-width: 480px) {
   .cover h1 { font-size: 2.2rem; }
