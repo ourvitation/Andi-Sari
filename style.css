@@ -790,3 +790,52 @@ body.tema-mono .event-card {
   background: #2B2B2B !important;
   text-decoration: none !important;
 }
+/* ===== GALERI HORIZONTAL SCROLL ===== */
+.galeri {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 16px 18px;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  scrollbar-width: none;
+}
+.galeri::-webkit-scrollbar { display: none; }
+
+.galeri img {
+  flex: 0 0 auto;
+  width: 240px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  scroll-snap-align: center;
+  cursor: zoom-in;
+  box-shadow: 0 8px 22px rgba(40,40,40,0.16);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+  filter: grayscale(1) contrast(1.04);
+}
+.galeri img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 30px rgba(40,40,40,0.24);
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* Hint geser */
+.galeri::after {
+  content: 'geser →';
+  position: sticky;
+  right: 8px;
+  align-self: flex-end;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #8A8580;
+  opacity: 0.7;
+  pointer-events: none;
+  margin-left: -60px;
+  margin-bottom: 4px;
+}
