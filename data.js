@@ -43,6 +43,21 @@ const undangan = {
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
   rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
     rsvpApi: "https://script.google.com/macros/s/AKfycbxNB9GCjazI1-y_Yd6tywBGJ-8lOa2Em9u5ovrvO0eLZ63T3Wy5TV3e_KD7JJ2N45lm1Q/exec",
+    gift: {
+    judul: "Wedding Gift",
+    deskripsi: "Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan kasih Anda, Anda dapat mengirimkan melalui:",
+    rekening: [
+      { bank: "BCA", nomor: "1234567890", atasNama: "Andi Pratama" },
+      { bank: "Mandiri", nomor: "0987654321", atasNama: "Sari Lestari" }
+    ],
+    ewallet: [
+      { nama: "GoPay / OVO / DANA", nomor: "081234567890", atasNama: "Andi Pratama" }
+    ],
+    alamat: {
+      nama: "Andi Pratama",
+      detail: "Jl. Merdeka No. 10, Jakarta Pusat 10110"
+    }
+  },
   timeline: [
     { tanggal: "2023-06-01", judul: "Pertama Bertemu", cerita: "Kami bertemu di kampus..." },
     { tanggal: "2024-01-15", judul: "Mulai Menjalin", cerita: "Setelah setahun berteman..." },
