@@ -10,7 +10,6 @@
 <body class="locked tema-elegan">
   <div class="petals" id="petals"></div>
 
-  <!-- COVER EDITORIAL -->
   <div class="cover" id="cover">
     <div class="cover-bg" id="coverBg"></div>
     <div class="cover-overlay"></div>
@@ -28,7 +27,6 @@
   </div>
 
   <main class="buku" id="buku">
-    <!-- QUOTE -->
     <section class="babak snap" data-bg="quote">
       <div class="reveal">
         <span class="ornamen">❦</span>
@@ -38,47 +36,39 @@
       <div class="scroll-hint">⌄</div>
     </section>
 
-    <!-- MEMPELAI -->
     <section class="babak snap">
       <h2 class="reveal">The Bride &amp; Groom</h2>
       <div class="mempelai-duo" id="mempelai"></div>
     </section>
 
-    <!-- COUNTDOWN -->
     <section class="babak snap" data-bg="countdown">
       <h2 class="reveal">Save The Date</h2>
       <div id="countdown" class="countdown reveal"></div>
     </section>
 
-    <!-- EVENT -->
     <section class="babak snap" data-bg="event">
       <h2 class="reveal">The Ceremony</h2>
       <div class="event-wrap" id="event"></div>
     </section>
 
-    <!-- GALERI — SPLIT SHOWCASE -->
     <section class="babak snap">
       <h2 class="reveal">Gallery</h2>
       <div class="gallery-showcase reveal" id="galeri"></div>
     </section>
 
-    <!-- STORY -->
     <section class="babak snap" data-bg="timeline">
       <h2 class="reveal">Our Story</h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <!-- RSVP & UCAPAN -->
     <section class="babak snap" data-bg="rsvp">
       <h2 class="reveal">RSVP &amp; Ucapan</h2>
-
       <div class="rsvp-stats reveal">
         <div class="rsvp-stat"><strong id="statTotal">0</strong><span>Respons</span></div>
         <div class="rsvp-stat"><strong id="statHadir">0</strong><span>Hadir</span></div>
         <div class="rsvp-stat"><strong id="statTidak">0</strong><span>Tidak Hadir</span></div>
         <div class="rsvp-stat"><strong id="statTamu">0</strong><span>Total Tamu</span></div>
       </div>
-
       <form class="rsvp-form reveal" id="rsvpForm">
         <input type="text" id="rsvpNama" placeholder="Nama Anda" required>
         <select id="rsvpHadir" required>
@@ -92,17 +82,14 @@
         <button type="submit" class="tombol">Kirim</button>
         <p class="rsvp-msg" id="rsvpMsg"></p>
       </form>
-
       <div class="rsvp-list" id="rsvpList"></div>
     </section>
 
-    <!-- WEDDING GIFT (opsional) -->
-    <section class="babak snap" id="giftSection" data-bg="gift">
+    <section class="babak snap" id="giftSection">
       <h2 class="reveal">Wedding Gift</h2>
       <div class="gift-wrap reveal" id="gift"></div>
     </section>
 
-    <!-- PENUTUP -->
     <section class="babak snap penutup" data-bg="penutup">
       <div class="ornamen-divider reveal">✦ ❦ ✦</div>
       <p class="footer reveal">Terima kasih atas doa dan restu Anda</p>
@@ -112,7 +99,6 @@
     <audio id="musik" loop></audio>
   </main>
 
-  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox">
     <button class="lb-close" id="lbClose">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev">‹</button>
@@ -122,7 +108,6 @@
 
   <script src="data.js"></script>
   <script>
-    // ===== DATA DASAR =====
     document.getElementById('coverBg').style.backgroundImage = `url(${undangan.fotoCover})`;
     document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('footerNama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
@@ -137,7 +122,6 @@
     const tamu = params.get('to');
     if (tamu) document.getElementById('tamu').textContent = decodeURIComponent(tamu);
 
-    // ===== BACKGROUND PER BABAK =====
     if (undangan.background) {
       document.querySelectorAll('.babak').forEach(sec => {
         const key = sec.getAttribute('data-bg');
@@ -149,7 +133,6 @@
       });
     }
 
-    // ===== MEMPELAI =====
     const mempelaiEl = document.getElementById('mempelai');
     undangan.mempelai.forEach(m => {
       const div = document.createElement('div');
@@ -167,7 +150,6 @@
       mempelaiEl.appendChild(div);
     });
 
-    // ===== EVENT =====
     const eventEl = document.getElementById('event');
     if (undangan.event && eventEl) {
       undangan.event.forEach(ev => {
@@ -187,7 +169,6 @@
       });
     }
 
-    // ===== GALERI — SPLIT SHOWCASE =====
     const galeriEl = document.getElementById('galeri');
     for (let i = 0; i < undangan.galeri.length; i += 3) {
       const sisa = undangan.galeri.length - i;
@@ -199,47 +180,32 @@
         const small1 = undangan.galeri[i + 1];
         const small2 = undangan.galeri[i + 2];
         slide.innerHTML = `
-          <figure class="sc-big" data-idx="${i}">
-            <img class="galeri-img" src="${big}" alt="Galeri" loading="lazy">
-          </figure>
+          <figure class="sc-big" data-idx="${i}"><img class="galeri-img" src="${big}" alt="Galeri" loading="lazy"></figure>
           <div class="sc-small-wrap">
-            <figure class="sc-small" data-idx="${i + 1}">
-              <img class="galeri-img" src="${small1}" alt="Galeri" loading="lazy">
-            </figure>
-            <figure class="sc-small" data-idx="${i + 2}">
-              <img class="galeri-img" src="${small2}" alt="Galeri" loading="lazy">
-            </figure>
+            <figure class="sc-small" data-idx="${i + 1}"><img class="galeri-img" src="${small1}" alt="Galeri" loading="lazy"></figure>
+            <figure class="sc-small" data-idx="${i + 2}"><img class="galeri-img" src="${small2}" alt="Galeri" loading="lazy"></figure>
           </div>
         `;
       } else if (sisa === 2) {
         slide.classList.add('sisa-dua');
         slide.innerHTML = `
-          <figure class="sc-big" data-idx="${i}">
-            <img class="galeri-img" src="${undangan.galeri[i]}" alt="Galeri" loading="lazy">
-          </figure>
-          <figure class="sc-big" data-idx="${i + 1}">
-            <img class="galeri-img" src="${undangan.galeri[i + 1]}" alt="Galeri" loading="lazy">
-          </figure>
+          <figure class="sc-big" data-idx="${i}"><img class="galeri-img" src="${undangan.galeri[i]}" alt="Galeri" loading="lazy"></figure>
+          <figure class="sc-big" data-idx="${i + 1}"><img class="galeri-img" src="${undangan.galeri[i + 1]}" alt="Galeri" loading="lazy"></figure>
         `;
       } else {
         slide.classList.add('sisa-satu');
         slide.innerHTML = `
-          <figure class="sc-full" data-idx="${i}">
-            <img class="galeri-img" src="${undangan.galeri[i]}" alt="Galeri" loading="lazy">
-          </figure>
+          <figure class="sc-full" data-idx="${i}"><img class="galeri-img" src="${undangan.galeri[i]}" alt="Galeri" loading="lazy"></figure>
         `;
       }
 
       slide.querySelectorAll('.galeri-img').forEach(img => {
-        img.addEventListener('click', () => {
-          openLightbox(parseInt(img.closest('figure').dataset.idx));
-        });
+        img.addEventListener('click', () => openLightbox(parseInt(img.closest('figure').dataset.idx)));
       });
 
       galeriEl.appendChild(slide);
     }
 
-    // ===== LIGHTBOX =====
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     let lbIndex = 0;
@@ -268,22 +234,13 @@
     document.getElementById('lbNext').onclick = () => showSlide(lbIndex + 1);
 
     let touchStartX = 0;
-    lightbox.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
+    lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
     lightbox.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 50) {
-        if (dx < 0) showSlide(lbIndex + 1);
-        else showSlide(lbIndex - 1);
-      }
+      if (Math.abs(dx) > 50) { if (dx < 0) showSlide(lbIndex + 1); else showSlide(lbIndex - 1); }
     }, { passive: true });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 
-    lightbox.addEventListener('click', e => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    // ===== TIMELINE =====
     const timelineEl = document.getElementById('timeline');
     undangan.timeline.forEach(item => {
       const div = document.createElement('div');
@@ -297,7 +254,6 @@
       timelineEl.appendChild(div);
     });
 
-    // ===== RSVP & UCAPAN =====
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpList = document.getElementById('rsvpList');
     const rsvpMsg = document.getElementById('rsvpMsg');
@@ -337,10 +293,7 @@
 
     function loadRSVP() {
       if (!undangan.rsvpApi) return;
-      fetch(undangan.rsvpApi)
-        .then(res => res.json())
-        .then(data => renderRSVP(data))
-        .catch(() => {});
+      fetch(undangan.rsvpApi).then(r => r.json()).then(renderRSVP).catch(() => {});
     }
     loadRSVP();
 
@@ -353,92 +306,49 @@
         ucapan: document.getElementById('rsvpUcapan').value.trim()
       };
       if (!payload.nama || !payload.kehadiran) return;
-
       rsvpMsg.textContent = 'Mengirim...';
       fetch(undangan.rsvpApi, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
-      })
-        .then(res => res.json())
-        .then(() => {
-          rsvpMsg.textContent = 'Terima kasih! Ucapan Anda sudah terkirim 🙏';
-          rsvpForm.reset();
-          loadRSVP();
-          setTimeout(() => rsvpMsg.textContent = '', 4000);
-        })
-        .catch(() => {
-          rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
-        });
+      }).then(r => r.json()).then(() => {
+        rsvpMsg.textContent = 'Terima kasih! Ucapan Anda sudah terkirim 🙏';
+        rsvpForm.reset();
+        loadRSVP();
+        setTimeout(() => rsvpMsg.textContent = '', 4000);
+      }).catch(() => {
+        rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
+      });
     });
 
-    // ===== WEDDING GIFT (opsional) =====
     const giftSection = document.getElementById('giftSection');
     const giftEl = document.getElementById('gift');
-
-    const copyIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="9" width="11" height="11" rx="2"/>
-        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-      </svg>
-    `;
-    const checkIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 12l5 5L20 6"/>
-      </svg>
-    `;
+    const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+    const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>`;
 
     if (!undangan.gift) {
       if (giftSection) giftSection.style.display = 'none';
     } else {
       const g = undangan.gift;
       let html = '';
-
       if (g.deskripsi) html += `<p class="gift-desc">${g.deskripsi}</p>`;
-
       if (g.rekening && g.rekening.length) {
         html += `<div class="gift-block"><p class="gift-label">Transfer Bank</p>`;
         g.rekening.forEach(r => {
-          html += `
-            <div class="gift-card">
-              <span class="gift-bank">${r.bank}</span>
-              <span class="gift-nomor">${r.nomor}</span>
-              <span class="gift-nama">a.n. ${r.atasNama}</span>
-              <button class="gift-copy" data-copy="${r.nomor}" aria-label="Salin nomor">${copyIcon}</button>
-            </div>
-          `;
+          html += `<div class="gift-card"><span class="gift-bank">${r.bank}</span><span class="gift-nomor">${r.nomor}</span><span class="gift-nama">a.n. ${r.atasNama}</span><button class="gift-copy" data-copy="${r.nomor}" aria-label="Salin nomor">${copyIcon}</button></div>`;
         });
         html += `</div>`;
       }
-
       if (g.ewallet && g.ewallet.length) {
         html += `<div class="gift-block"><p class="gift-label">E-Wallet</p>`;
         g.ewallet.forEach(e => {
-          html += `
-            <div class="gift-card">
-              <span class="gift-bank">${e.nama}</span>
-              <span class="gift-nomor">${e.nomor}</span>
-              <span class="gift-nama">a.n. ${e.atasNama}</span>
-              <button class="gift-copy" data-copy="${e.nomor}" aria-label="Salin nomor">${copyIcon}</button>
-            </div>
-          `;
+          html += `<div class="gift-card"><span class="gift-bank">${e.nama}</span><span class="gift-nomor">${e.nomor}</span><span class="gift-nama">a.n. ${e.atasNama}</span><button class="gift-copy" data-copy="${e.nomor}" aria-label="Salin nomor">${copyIcon}</button></div>`;
         });
         html += `</div>`;
       }
-
       if (g.alamat) {
-        html += `
-          <div class="gift-block">
-            <p class="gift-label">Kirim Hadiah</p>
-            <div class="gift-card">
-              <span class="gift-nama" style="color:#2B2B2B;font-weight:500;">${g.alamat.nama}</span>
-              <span class="gift-detail">${g.alamat.detail}</span>
-              <button class="gift-copy" data-copy="${g.alamat.detail}" aria-label="Salin alamat">${copyIcon}</button>
-            </div>
-          </div>
-        `;
+        html += `<div class="gift-block"><p class="gift-label">Kirim Hadiah</p><div class="gift-card"><span class="gift-nama" style="color:#2B2B2B;font-weight:500;">${g.alamat.nama}</span><span class="gift-detail">${g.alamat.detail}</span><button class="gift-copy" data-copy="${g.alamat.detail}" aria-label="Salin alamat">${copyIcon}</button></div></div>`;
       }
-
       giftEl.innerHTML = html;
 
       giftEl.querySelectorAll('.gift-copy').forEach(btn => {
@@ -447,29 +357,20 @@
           const done = () => {
             btn.innerHTML = checkIcon;
             btn.classList.add('copied');
-            setTimeout(() => {
-              btn.innerHTML = copyIcon;
-              btn.classList.remove('copied');
-            }, 1600);
+            setTimeout(() => { btn.innerHTML = copyIcon; btn.classList.remove('copied'); }, 1600);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done).catch(() => {
-              alert('Salin manual: ' + text);
-            });
+            navigator.clipboard.writeText(text).then(done).catch(() => alert('Salin manual: ' + text));
           } else {
             const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); done(); }
-            catch (err) { alert('Salin manual: ' + text); }
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch(e) { alert('Salin manual: ' + text); }
             document.body.removeChild(ta);
           }
         });
       });
     }
 
-    // ===== BUKA UNDANGAN =====
     document.getElementById('buka').onclick = () => {
       const cover = document.getElementById('cover');
       cover.classList.add('buka');
@@ -477,18 +378,15 @@
       document.body.classList.remove('locked');
       document.documentElement.classList.remove('locked');
       window.scrollTo(0, 0);
-
       const m = document.getElementById('musik');
       m.src = undangan.musik;
       m.play().catch(()=>{});
-
       setTimeout(() => {
         document.getElementById('buku').classList.add('aktif');
         revealAllInView();
       }, 800);
     };
 
-    // ===== COUNTDOWN =====
     const target = new Date(undangan.tanggal).getTime();
     setInterval(() => {
       const diff = target - Date.now();
@@ -507,13 +405,9 @@
       `;
     }, 1000);
 
-    // ===== REVEAL =====
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('show');
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });
     }, { threshold: 0.2 });
-
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     function revealAllInView() {
@@ -523,7 +417,6 @@
       });
     }
 
-    // ===== PARALLAX =====
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
       const bg = document.getElementById('coverBg');
@@ -532,7 +425,6 @@
       }
     }, { passive: true });
 
-    // ===== KELOPAK =====
     const petals = document.getElementById('petals');
     for (let i = 0; i < 12; i++) {
       const p = document.createElement('span');
