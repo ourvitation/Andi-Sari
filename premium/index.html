@@ -73,18 +73,40 @@
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <!-- RSVP -->
+    <!-- RSVP & UCAPAN -->
     <section class="babak snap" data-bg="rsvp">
-      <h2 class="reveal">RSVP</h2>
-      <p class="kecil reveal">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
-      <a id="rsvp" target="_blank" class="tombol reveal">Fill The Form</a>
+      <h2 class="reveal">RSVP &amp; Ucapan</h2>
+
+      <div class="rsvp-stats reveal">
+        <div class="rsvp-stat"><strong id="statTotal">0</strong><span>Respons</span></div>
+        <div class="rsvp-stat"><strong id="statHadir">0</strong><span>Hadir</span></div>
+        <div class="rsvp-stat"><strong id="statTidak">0</strong><span>Tidak Hadir</span></div>
+        <div class="rsvp-stat"><strong id="statTamu">0</strong><span>Total Tamu</span></div>
+      </div>
+
+      <form class="rsvp-form reveal" id="rsvpForm">
+        <input type="text" id="rsvpNama" placeholder="Nama Anda" required>
+        <select id="rsvpHadir" required>
+          <option value="">Kehadiran...</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+          <option value="Masih Ragu">Masih Ragu</option>
+        </select>
+        <input type="number" id="rsvpJumlah" placeholder="Jumlah tamu (opsional)" min="1">
+        <textarea id="rsvpUcapan" placeholder="Ucapan & doa..." rows="3"></textarea>
+        <button type="submit" class="tombol">Kirim</button>
+        <p class="rsvp-msg" id="rsvpMsg"></p>
+      </form>
+
+      <div class="rsvp-list" id="rsvpList"></div>
     </section>
-        <!-- WEDDING GIFT (opsional) -->
+
+    <!-- WEDDING GIFT (opsional) -->
     <section class="babak snap" id="giftSection" data-bg="gift">
       <h2 class="reveal">Wedding Gift</h2>
       <div class="gift-wrap reveal" id="gift"></div>
     </section>
-    
+
     <!-- PENUTUP -->
     <section class="babak snap penutup" data-bg="penutup">
       <div class="gold-line reveal"></div>
@@ -111,7 +133,6 @@
     document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('footerNama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-    document.getElementById('rsvp').href = undangan.rsvpLink;
 
     if (undangan.quote) {
       document.getElementById('quote').textContent = undangan.quote;
@@ -169,80 +190,6 @@
           ${ev.maps ? `<a class="event-maps" href="${ev.maps}" target="_blank">View Map</a>` : ''}
         `;
         eventEl.appendChild(div);
-      });
-    }
-        // ===== WEDDING GIFT (opsional) =====
-    const giftSection = document.getElementById('giftSection');
-    const giftEl = document.getElementById('gift');
-
-    if (!undangan.gift) {
-      // Kalau data gift tidak ada, sembunyikan babak
-      if (giftSection) giftSection.style.display = 'none';
-    } else {
-      const g = undangan.gift;
-
-      let html = '';
-      if (g.deskripsi) {
-        html += `<p class="gift-desc">${g.deskripsi}</p>`;
-      }
-
-      if (g.rekening && g.rekening.length) {
-        html += `<div class="gift-block"><p class="gift-label">Transfer Bank</p>`;
-        g.rekening.forEach(r => {
-          html += `
-            <div class="gift-card">
-              <span class="gift-bank">${r.bank}</span>
-              <span class="gift-nomor">${r.nomor}</span>
-              <span class="gift-nama">a.n. ${r.atasNama}</span>
-              <button class="gift-copy" data-copy="${r.nomor}">Salin Nomor</button>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
-
-      if (g.ewallet && g.ewallet.length) {
-        html += `<div class="gift-block"><p class="gift-label">E-Wallet</p>`;
-        g.ewallet.forEach(e => {
-          html += `
-            <div class="gift-card">
-              <span class="gift-bank">${e.nama}</span>
-              <span class="gift-nomor">${e.nomor}</span>
-              <span class="gift-nama">a.n. ${e.atasNama}</span>
-              <button class="gift-copy" data-copy="${e.nomor}">Salin Nomor</button>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
-
-      if (g.alamat) {
-        html += `
-          <div class="gift-block">
-            <p class="gift-label">Kirim Hadiah</p>
-            <div class="gift-card gift-alamat">
-              <span class="gift-nama">${g.alamat.nama}</span>
-              <span class="gift-detail">${g.alamat.detail}</span>
-              <button class="gift-copy" data-copy="${g.alamat.detail}">Salin Alamat</button>
-            </div>
-          </div>
-        `;
-      }
-
-      giftEl.innerHTML = html;
-
-      // tombol salin
-      giftEl.querySelectorAll('.gift-copy').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const text = btn.getAttribute('data-copy');
-          navigator.clipboard.writeText(text).then(() => {
-            const old = btn.textContent;
-            btn.textContent = 'Tersalin ✓';
-            setTimeout(() => btn.textContent = old, 1600);
-          }).catch(() => {
-            alert('Salin manual: ' + text);
-          });
-        });
       });
     }
 
@@ -348,6 +295,151 @@
       `;
       timelineEl.appendChild(div);
     });
+
+    // ===== RSVP & UCAPAN =====
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpList = document.getElementById('rsvpList');
+    const rsvpMsg = document.getElementById('rsvpMsg');
+    const statTotal = document.getElementById('statTotal');
+    const statHadir = document.getElementById('statHadir');
+    const statTidak = document.getElementById('statTidak');
+    const statTamu = document.getElementById('statTamu');
+
+    function renderRSVP(data) {
+      const hadir = data.filter(d => (d.kehadiran || '').toLowerCase() === 'hadir');
+      const tidak = data.filter(d => (d.kehadiran || '').toLowerCase() === 'tidak hadir');
+      const totalTamu = hadir.reduce((sum, d) => sum + (parseInt(d.jumlah) || 1), 0);
+
+      statTotal.textContent = data.length;
+      statHadir.textContent = hadir.length;
+      statTidak.textContent = tidak.length;
+      statTamu.textContent = totalTamu;
+
+      rsvpList.innerHTML = '';
+      data.forEach(d => {
+        if (!d.nama && !d.ucapan) return;
+        const div = document.createElement('div');
+        div.className = 'rsvp-item';
+        const initial = (d.nama || '?').charAt(0).toUpperCase();
+        const statusClass = (d.kehadiran || '').toLowerCase().replace(' ', '-');
+        div.innerHTML = `
+          <div class="rsvp-avatar">${initial}</div>
+          <div class="rsvp-body">
+            <p class="rsvp-name">${d.nama || 'Tamu'} <span class="rsvp-status ${statusClass}">${d.kehadiran || ''}</span></p>
+            <p class="rsvp-text">${d.ucapan || ''}</p>
+            <p class="rsvp-time">${d.timestamp ? new Date(d.timestamp).toLocaleString('id-ID') : ''}</p>
+          </div>
+        `;
+        rsvpList.appendChild(div);
+      });
+    }
+
+    function loadRSVP() {
+      if (!undangan.rsvpApi) return;
+      fetch(undangan.rsvpApi)
+        .then(res => res.json())
+        .then(data => renderRSVP(data))
+        .catch(() => {});
+    }
+    loadRSVP();
+
+    rsvpForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const payload = {
+        nama: document.getElementById('rsvpNama').value.trim(),
+        kehadiran: document.getElementById('rsvpHadir').value,
+        jumlah: document.getElementById('rsvpJumlah').value,
+        ucapan: document.getElementById('rsvpUcapan').value.trim()
+      };
+      if (!payload.nama || !payload.kehadiran) return;
+
+      rsvpMsg.textContent = 'Mengirim...';
+      fetch(undangan.rsvpApi, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(res => res.json())
+        .then(() => {
+          rsvpMsg.textContent = 'Terima kasih! Ucapan Anda sudah terkirim 🙏';
+          rsvpForm.reset();
+          loadRSVP();
+          setTimeout(() => rsvpMsg.textContent = '', 4000);
+        })
+        .catch(() => {
+          rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
+        });
+    });
+
+    // ===== WEDDING GIFT (opsional) =====
+    const giftSection = document.getElementById('giftSection');
+    const giftEl = document.getElementById('gift');
+
+    if (!undangan.gift) {
+      if (giftSection) giftSection.style.display = 'none';
+    } else {
+      const g = undangan.gift;
+      let html = '';
+      if (g.deskripsi) html += `<p class="gift-desc">${g.deskripsi}</p>`;
+
+      if (g.rekening && g.rekening.length) {
+        html += `<div class="gift-block"><p class="gift-label">Transfer Bank</p>`;
+        g.rekening.forEach(r => {
+          html += `
+            <div class="gift-card">
+              <span class="gift-bank">${r.bank}</span>
+              <span class="gift-nomor">${r.nomor}</span>
+              <span class="gift-nama">a.n. ${r.atasNama}</span>
+              <button class="gift-copy" data-copy="${r.nomor}">Salin Nomor</button>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (g.ewallet && g.ewallet.length) {
+        html += `<div class="gift-block"><p class="gift-label">E-Wallet</p>`;
+        g.ewallet.forEach(e => {
+          html += `
+            <div class="gift-card">
+              <span class="gift-bank">${e.nama}</span>
+              <span class="gift-nomor">${e.nomor}</span>
+              <span class="gift-nama">a.n. ${e.atasNama}</span>
+              <button class="gift-copy" data-copy="${e.nomor}">Salin Nomor</button>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (g.alamat) {
+        html += `
+          <div class="gift-block">
+            <p class="gift-label">Kirim Hadiah</p>
+            <div class="gift-card gift-alamat">
+              <span class="gift-nama">${g.alamat.nama}</span>
+              <span class="gift-detail">${g.alamat.detail}</span>
+              <button class="gift-copy" data-copy="${g.alamat.detail}">Salin Alamat</button>
+            </div>
+          </div>
+        `;
+      }
+
+      giftEl.innerHTML = html;
+
+      giftEl.querySelectorAll('.gift-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          navigator.clipboard.writeText(text).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Tersalin ✓';
+            setTimeout(() => btn.textContent = old, 1600);
+          }).catch(() => {
+            alert('Salin manual: ' + text);
+          });
+        });
+      });
+    }
 
     // BUKA
     document.getElementById('buka').onclick = () => {
