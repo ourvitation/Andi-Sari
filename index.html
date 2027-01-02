@@ -67,10 +67,31 @@
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <section class="babak snap" data-bg="rsvp">
-      <h2 class="reveal">RSVP & Ucapan</h2>
-      <p class="kecil reveal">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
-      <a id="rsvp" target="_blank" class="tombol reveal">Isi Form RSVP</a>
+        <section class="babak snap" data-bg="rsvp">
+      <h2 class="reveal">RSVP &amp; Ucapan</h2>
+
+      <div class="rsvp-stats reveal">
+        <div class="rsvp-stat"><strong id="statTotal">0</strong><span>Respons</span></div>
+        <div class="rsvp-stat"><strong id="statHadir">0</strong><span>Hadir</span></div>
+        <div class="rsvp-stat"><strong id="statTidak">0</strong><span>Tidak Hadir</span></div>
+        <div class="rsvp-stat"><strong id="statTamu">0</strong><span>Total Tamu</span></div>
+      </div>
+
+      <form class="rsvp-form reveal" id="rsvpForm">
+        <input type="text" id="rsvpNama" placeholder="Nama Anda" required>
+        <select id="rsvpHadir" required>
+          <option value="">Kehadiran...</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+          <option value="Masih Ragu">Masih Ragu</option>
+        </select>
+        <input type="number" id="rsvpJumlah" placeholder="Jumlah tamu (opsional)" min="1">
+        <textarea id="rsvpUcapan" placeholder="Ucapan & doa..." rows="3"></textarea>
+        <button type="submit" class="tombol">Kirim</button>
+        <p class="rsvp-msg" id="rsvpMsg"></p>
+      </form>
+
+      <div class="rsvp-list" id="rsvpList"></div>
     </section>
 
     <section class="babak snap penutup" data-bg="penutup">
@@ -242,7 +263,153 @@ if (undangan.event && eventEl) {
       `;
       timelineEl.appendChild(div);
     });
+        // ===== RSVP & UCAPAN =====
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpList = document.getElementById('rsvpList');
+    const rsvpMsg = document.getElementById('rsvpMsg');
+    const statTotal = document.getElementById('statTotal');
+    const statHadir = document.getElementById('statHadir');
+    const statTidak = document.getElementById('statTidak');
+    const statTamu = document.getElementById('statTamu');
 
+    function renderRSVP(data) {
+      const hadir = data.filter(d => (d.kehadiran || '').toLowerCase() === 'hadir');
+      const tidak = data.filter(d => (d.kehadiran || '').toLowerCase() === 'tidak hadir');
+      const totalTamu = hadir.reduce((sum, d) => sum + (parseInt(d.jumlah) || 1), 0);
+
+      statTotal.textContent = data.length;
+      statHadir.textContent = hadir.length;
+      statTidak.textContent = tidak.length;
+      statTamu.textContent = totalTamu;
+
+      rsvpList.innerHTML = '';
+      data.forEach(d => {
+        if (!d.nama && !d.ucapan) return;
+        const div = document.createElement('div');
+        div.className = 'rsvp-item';
+        const initial = (d.nama || '?').charAt(0).toUpperCase();
+        const statusClass = (d.kehadiran || '').toLowerCase().replace(' ', '-');
+        div.innerHTML = `
+          <div class="rsvp-avatar">${initial}</div>
+          <div class="rsvp-body">
+            <p class="rsvp-name">${d.nama || 'Tamu'} <span class="rsvp-status ${statusClass}">${d.kehadiran || ''}</span></p>
+            <p class="rsvp-text">${d.ucapan || ''}</p>
+            <p class="rsvp-time">${d.timestamp ? new Date(d.timestamp).toLocaleString('id-ID') : ''}</p>
+          </div>
+        `;
+        rsvpList.appendChild(div);
+      });
+    }
+
+    function loadRSVP() {
+      if (!undangan.rsvpApi) return;
+      fetch(undangan.rsvpApi)
+        .then(res => res.json())
+        .then(data => renderRSVP(data))
+        .catch(() => {});
+    }
+    loadRSVP();
+
+    rsvpForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const payload = {
+        nama: document.getElementById('rsvpNama').value.trim(),
+        kehadiran: document.getElementById('rsvpHadir').value,
+        jumlah: document.getElementById('rsvpJumlah').value,
+        ucapan: document.getElementById('rsvpUcapan').value.trim()
+      };
+      if (!payload.nama || !payload.kehadiran) return;
+
+      rsvpMsg.textContent = 'Mengirim...';
+      fetch(undangan.rsvpApi, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(res => res.json())
+        .then(() => {
+          rsvpMsg.textContent = 'Terima kasih! Ucapan Anda sudah terkirim 🙏';
+          rsvpForm.reset();
+          loadRSVP();
+          setTimeout(() => rsvpMsg.textContent = '', 4000);
+        })
+        .catch(() => {
+          rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
+        });
+    });    // ===== RSVP & UCAPAN =====
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpList = document.getElementById('rsvpList');
+    const rsvpMsg = document.getElementById('rsvpMsg');
+    const statTotal = document.getElementById('statTotal');
+    const statHadir = document.getElementById('statHadir');
+    const statTidak = document.getElementById('statTidak');
+    const statTamu = document.getElementById('statTamu');
+
+    function renderRSVP(data) {
+      const hadir = data.filter(d => (d.kehadiran || '').toLowerCase() === 'hadir');
+      const tidak = data.filter(d => (d.kehadiran || '').toLowerCase() === 'tidak hadir');
+      const totalTamu = hadir.reduce((sum, d) => sum + (parseInt(d.jumlah) || 1), 0);
+
+      statTotal.textContent = data.length;
+      statHadir.textContent = hadir.length;
+      statTidak.textContent = tidak.length;
+      statTamu.textContent = totalTamu;
+
+      rsvpList.innerHTML = '';
+      data.forEach(d => {
+        if (!d.nama && !d.ucapan) return;
+        const div = document.createElement('div');
+        div.className = 'rsvp-item';
+        const initial = (d.nama || '?').charAt(0).toUpperCase();
+        const statusClass = (d.kehadiran || '').toLowerCase().replace(' ', '-');
+        div.innerHTML = `
+          <div class="rsvp-avatar">${initial}</div>
+          <div class="rsvp-body">
+            <p class="rsvp-name">${d.nama || 'Tamu'} <span class="rsvp-status ${statusClass}">${d.kehadiran || ''}</span></p>
+            <p class="rsvp-text">${d.ucapan || ''}</p>
+            <p class="rsvp-time">${d.timestamp ? new Date(d.timestamp).toLocaleString('id-ID') : ''}</p>
+          </div>
+        `;
+        rsvpList.appendChild(div);
+      });
+    }
+
+    function loadRSVP() {
+      if (!undangan.rsvpApi) return;
+      fetch(undangan.rsvpApi)
+        .then(res => res.json())
+        .then(data => renderRSVP(data))
+        .catch(() => {});
+    }
+    loadRSVP();
+
+    rsvpForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const payload = {
+        nama: document.getElementById('rsvpNama').value.trim(),
+        kehadiran: document.getElementById('rsvpHadir').value,
+        jumlah: document.getElementById('rsvpJumlah').value,
+        ucapan: document.getElementById('rsvpUcapan').value.trim()
+      };
+      if (!payload.nama || !payload.kehadiran) return;
+
+      rsvpMsg.textContent = 'Mengirim...';
+      fetch(undangan.rsvpApi, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(res => res.json())
+        .then(() => {
+          rsvpMsg.textContent = 'Terima kasih! Ucapan Anda sudah terkirim 🙏';
+          rsvpForm.reset();
+          loadRSVP();
+          setTimeout(() => rsvpMsg.textContent = '', 4000);
+        })
+        .catch(() => {
+          rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
+        });
+    });
     // ===== BUKA UNDANGAN =====
     document.getElementById('buka').onclick = () => {
       const cover = document.getElementById('cover');
