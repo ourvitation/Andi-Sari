@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id" class="locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan — Elegan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style-elegan.css">
+</head>
+<body class="locked tema-elegan">
+  <div class="petals" id="petals"></div>
+
+  <!-- COVER EDITORIAL -->
+  <div class="cover" id="cover">
+    <div class="cover-bg" id="coverBg"></div>
+    <div class="cover-overlay"></div>
+    <div class="cover-frame"></div>
+    <div class="cover-content">
+      <p class="subtitle">The Wedding Of</p>
+      <div class="cover-rule"></div>
+      <h1 id="nama"></h1>
+      <p class="tanggal" id="tanggal"></p>
+      <div class="cover-rule"></div>
+      <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <p class="tamu" id="tamu">Tamu Undangan</p>
+      <button id="buka">Buka Undangan</button>
+    </div>
+  </div>
+
+  <main class="buku" id="buku">
+    <!-- QUOTE -->
+    <section class="babak snap" data-bg="quote">
+      <div class="reveal">
+        <span class="ornamen">❦</span>
+        <p class="quote" id="quote"></p>
+        <p class="quote-sumber" id="quoteSumber"></p>
+      </div>
+      <div class="scroll-hint">⌄</div>
+    </section>
+
+    <!-- MEMPELAI — side by side -->
+    <section class="babak snap">
+      <h2 class="reveal">The Bride &amp; Groom</h2>
+      <div class="mempelai-duo" id="mempelai"></div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="babak snap" data-bg="countdown">
+      <h2 class="reveal">Save The Date</h2>
+      <div id="countdown" class="countdown reveal"></div>
+    </section>
+
+    <!-- EVENT -->
+    <section class="babak snap" data-bg="event">
+      <h2 class="reveal">The Ceremony</h2>
+      <div class="event-wrap" id="event"></div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="babak snap">
+      <h2 class="reveal">Gallery</h2>
+      <div class="galeri reveal" id="galeri"></div>
+    </section>
+
+    <!-- STORY -->
+    <section class="babak snap" data-bg="timeline">
+      <h2 class="reveal">Our Story</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="babak snap" data-bg="rsvp">
+      <h2 class="reveal">RSVP</h2>
+      <p class="kecil reveal">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
+      <a id="rsvp" target="_blank" class="tombol reveal">Isi Form RSVP</a>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="babak snap penutup" data-bg="penutup">
+      <div class="ornamen-divider reveal">✦ ❦ ✦</div>
+      <p class="footer reveal">Terima kasih atas doa dan restu Anda</p>
+      <p class="footer-nama reveal" id="footerNama"></p>
+    </section>
+
+    <audio id="musik" loop></audio>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <img class="lb-img" id="lbImg" src="" alt="Foto">
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    // ===== DATA DASAR =====
+    document.getElementById('coverBg').style.backgroundImage = `url(${undangan.fotoCover})`;
+    document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
+    document.getElementById('footerNama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
+    document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    document.getElementById('rsvp').href = undangan.rsvpLink;
+
+    if (undangan.quote) {
+      document.getElementById('quote').textContent = undangan.quote;
+      document.getElementById('quoteSumber').textContent = undangan.quoteSumber || '';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const tamu = params.get('to');
+    if (tamu) document.getElementById('tamu').textContent = decodeURIComponent(tamu);
+
+    // ===== BACKGROUND PER BABAK =====
+    if (undangan.background) {
+      document.querySelectorAll('.babak').forEach(sec => {
+        const key = sec.getAttribute('data-bg');
+        const img = undangan.background[key];
+        if (img) {
+          sec.style.backgroundImage = `url(${img})`;
+          sec.classList.add('ber-bg');
+        }
+      });
+    }
+
+    // ===== MEMPELAI (duo) =====
+    const mempelaiEl = document.getElementById('mempelai');
+    undangan.mempelai.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'mempelai-card reveal';
+      div.innerHTML = `
+        <div class="mempelai-photo" style="background-image:url(${m.foto})"></div>
+        <div class="mempelai-info">
+          <p class="mempelai-label">${m.label}</p>
+          <h3>${m.nama}</h3>
+          <p class="panggilan">${m.panggilan}</p>
+          <p class="detail">${m.anakKe}</p>
+          <p class="detail">${m.orangTua}</p>
+        </div>
+      `;
+      mempelaiEl.appendChild(div);
+    });
+
+    // ===== EVENT =====
+    const eventEl = document.getElementById('event');
+    if (undangan.event && eventEl) {
+      undangan.event.forEach(ev => {
+        const div = document.createElement('div');
+        div.className = 'event-card reveal';
+        div.innerHTML = `
+          <h3 class="event-nama">${ev.nama}</h3>
+          <div class="event-line"></div>
+          <p class="event-tgl">${ev.tanggal}</p>
+          <p class="event-jam">Pukul: ${ev.jam}</p>
+          <div class="event-line"></div>
+          <p class="event-tempat">${ev.tempat}</p>
+          <p class="event-alamat">${ev.alamat}</p>
+          ${ev.maps ? `<a class="event-maps" href="${ev.maps}" target="_blank">Google Maps</a>` : ''}
+        `;
+        eventEl.appendChild(div);
+      });
+    }
+
+    // ===== GALERI + LIGHTBOX =====
+    const galeriEl = document.getElementById('galeri');
+    undangan.galeri.forEach((src, idx) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Galeri';
+      img.loading = 'lazy';
+      img.className = 'galeri-img';
+      img.addEventListener('click', () => openLightbox(idx));
+      galeriEl.appendChild(img);
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let lbIndex = 0;
+
+    function openLightbox(i) {
+      lbIndex = i;
+      lbImg.src = undangan.galeri[lbIndex];
+      lightbox.classList.add('open');
+      document.body.classList.add('lb-open');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('lb-open');
+    }
+    function showSlide(i) {
+      lbIndex = (i + undangan.galeri.length) % undangan.galeri.length;
+      lbImg.classList.add('fade-out');
+      setTimeout(() => {
+        lbImg.src = undangan.galeri[lbIndex];
+        lbImg.classList.remove('fade-out');
+      }, 180);
+    }
+
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lbPrev').onclick = () => showSlide(lbIndex - 1);
+    document.getElementById('lbNext').onclick = () => showSlide(lbIndex + 1);
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) showSlide(lbIndex + 1);
+        else showSlide(lbIndex - 1);
+      }
+    }, { passive: true });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // ===== TIMELINE =====
+    const timelineEl = document.getElementById('timeline');
+    undangan.timeline.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'timeline-item reveal';
+      div.innerHTML = `
+        <span class="tl-dot"></span>
+        <strong>${item.judul}</strong>
+        <span>${new Date(item.tanggal).toLocaleDateString('id-ID', {year:'numeric', month:'long'})}</span>
+        <p>${item.cerita}</p>
+      `;
+      timelineEl.appendChild(div);
+    });
+
+    // ===== BUKA UNDANGAN =====
+    document.getElementById('buka').onclick = () => {
+      const cover = document.getElementById('cover');
+      cover.classList.add('buka');
+      document.body.classList.add('terbuka');
+      document.body.classList.remove('locked');
+      document.documentElement.classList.remove('locked');
+      window.scrollTo(0, 0);
+
+      const m = document.getElementById('musik');
+      m.src = undangan.musik;
+      m.play().catch(()=>{});
+
+      setTimeout(() => {
+        document.getElementById('buku').classList.add('aktif');
+        revealAllInView();
+      }, 800);
+    };
+
+    // ===== COUNTDOWN =====
+    const target = new Date(undangan.tanggal).getTime();
+    setInterval(() => {
+      const diff = target - Date.now();
+      const el = document.getElementById('countdown');
+      if (!el) return;
+      if (diff <= 0) return el.textContent = 'Acara telah berlangsung';
+      const d = Math.floor(diff/86400000);
+      const h = Math.floor(diff%86400000/3600000);
+      const m = Math.floor(diff%3600000/60000);
+      const s = Math.floor(diff%60000/1000);
+      el.innerHTML = `
+        <div class="cd-item"><span>${d}</span><small>Hari</small></div>
+        <div class="cd-item"><span>${h}</span><small>Jam</small></div>
+        <div class="cd-item"><span>${m}</span><small>Menit</small></div>
+        <div class="cd-item"><span>${s}</span><small>Detik</small></div>
+      `;
+    }, 1000);
+
+    // ===== REVEAL =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function revealAllInView() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('show');
+      });
+    }
+
+    // ===== PARALLAX =====
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const bg = document.getElementById('coverBg');
+      if (bg && y < window.innerHeight) {
+        bg.style.transform = `scale(1.05) translateY(${y * 0.25}px)`;
+      }
+    }, { passive: true });
+
+    // ===== KELOPAK =====
+    const petals = document.getElementById('petals');
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.textContent = ['✦','❦','✧'][i % 3];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (10 + Math.random() * 8) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      p.style.fontSize = (9 + Math.random() * 8) + 'px';
+      petals.appendChild(p);
+    }
+  </script>
+</body>
+</html>
