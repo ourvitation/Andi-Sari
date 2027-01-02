@@ -57,10 +57,14 @@
       <div class="event-wrap" id="event"></div>
     </section>
 
-    <!-- GALERI -->
+    <!-- GALERI — LUXURY CAROUSEL -->
     <section class="babak snap">
       <h2 class="reveal">Gallery</h2>
-      <div class="gallery-showcase reveal" id="galeri"></div>
+      <div class="gallery-carousel reveal">
+        <div class="carousel-track" id="galeri"></div>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <div class="carousel-count" id="carouselCount">01 / 12</div>
+      </div>
     </section>
 
     <!-- STORY -->
@@ -163,57 +167,50 @@
       });
     }
 
-    // GALERI — SPLIT SHOWCASE
+    // ===== GALERI — LUXURY CAROUSEL =====
     const galeriEl = document.getElementById('galeri');
-    for (let i = 0; i < undangan.galeri.length; i += 3) {
-      const sisa = undangan.galeri.length - i;
-      const slide = document.createElement('div');
-      slide.className = 'showcase-slide';
+    const dotsEl = document.getElementById('carouselDots');
+    const countEl = document.getElementById('carouselCount');
+    const total = undangan.galeri.length;
 
-      if (sisa >= 3) {
-        const big = undangan.galeri[i];
-        const small1 = undangan.galeri[i + 1];
-        const small2 = undangan.galeri[i + 2];
-        slide.innerHTML = `
-          <figure class="sc-big" data-idx="${i}">
-            <img class="galeri-img" src="${big}" alt="Galeri" loading="lazy">
-          </figure>
-          <div class="sc-small-wrap">
-            <figure class="sc-small" data-idx="${i + 1}">
-              <img class="galeri-img" src="${small1}" alt="Galeri" loading="lazy">
-            </figure>
-            <figure class="sc-small" data-idx="${i + 2}">
-              <img class="galeri-img" src="${small2}" alt="Galeri" loading="lazy">
-            </figure>
-          </div>
-        `;
-      } else if (sisa === 2) {
-        slide.classList.add('sisa-dua');
-        slide.innerHTML = `
-          <figure class="sc-big" data-idx="${i}">
-            <img class="galeri-img" src="${undangan.galeri[i]}" alt="Galeri" loading="lazy">
-          </figure>
-          <figure class="sc-big" data-idx="${i + 1}">
-            <img class="galeri-img" src="${undangan.galeri[i + 1]}" alt="Galeri" loading="lazy">
-          </figure>
-        `;
-      } else {
-        slide.classList.add('sisa-satu');
-        slide.innerHTML = `
-          <figure class="sc-full" data-idx="${i}">
-            <img class="galeri-img" src="${undangan.galeri[i]}" alt="Galeri" loading="lazy">
-          </figure>
-        `;
-      }
+    undangan.galeri.forEach((src, idx) => {
+      const fig = document.createElement('figure');
+      fig.className = 'carousel-item';
+      fig.innerHTML = `<img class="galeri-img" src="${src}" alt="Galeri" loading="lazy">`;
+      fig.querySelector('img').addEventListener('click', () => openLightbox(idx));
+      galeriEl.appendChild(fig);
 
-      slide.querySelectorAll('.galeri-img').forEach(img => {
-        img.addEventListener('click', () => {
-          openLightbox(parseInt(img.closest('figure').dataset.idx));
-        });
+      const dot = document.createElement('span');
+      dot.className = 'carousel-dot';
+      if (idx === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        fig.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      dotsEl.appendChild(dot);
+    });
+
+    const updateCarousel = () => {
+      const center = galeriEl.scrollLeft + galeriEl.clientWidth / 2;
+      let active = 0;
+      let minDist = Infinity;
+      [...galeriEl.children].forEach((child, i) => {
+        const childCenter = child.offsetLeft + child.offsetWidth / 2;
+        const dist = Math.abs(center - childCenter);
+        if (dist < minDist) { minDist = dist; active = i; }
       });
 
-      galeriEl.appendChild(slide);
-    }
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === active));
+      countEl.textContent = `${String(active + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+      [...galeriEl.children].forEach((child, i) => {
+        child.classList.toggle('active', i === active);
+      });
+    };
+
+    galeriEl.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateCarousel);
+    }, { passive: true });
+    setTimeout(updateCarousel, 200);
 
     // LIGHTBOX
     const lightbox = document.getElementById('lightbox');
@@ -335,7 +332,7 @@
       }
     }, { passive: true });
 
-    // SPARKLES (pengganti kelopak — kilau halus)
+    // SPARKLES
     const sparkles = document.getElementById('sparkles');
     for (let i = 0; i < 14; i++) {
       const p = document.createElement('span');
