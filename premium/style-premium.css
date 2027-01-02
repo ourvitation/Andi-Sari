@@ -534,14 +534,6 @@ body:not(.terbuka) { overflow: hidden; }
 .lb-next { right: 14px; }
 body.lb-open { overflow: hidden; }
 
-@media (max-width: 480px) {
-  .cover h1 { font-size: 2.2rem; }
-  .cd-item { min-width: 64px; padding: 12px; }
-  .cd-item span { font-size: 1.2rem; }
-  .lb-nav { width: 38px; height: 38px; font-size: 1.5rem; }
-  .lb-prev { left: 8px; }
-  .lb-next { right: 8px; }
-}
 /* ===== RSVP & UCAPAN ===== */
 .rsvp-stats {
   display: flex;
@@ -679,4 +671,109 @@ body.lb-open { overflow: hidden; }
   font-family: 'Jost', sans-serif;
   font-size: 0.68rem;
   color: #8a8174;
+}
+
+/* ===== WEDDING GIFT — LUXURY ===== */
+.gift-wrap {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.gift-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #D9D0C0;
+  margin-bottom: 4px;
+}
+.gift-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gift-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #C6A15B;
+  margin-bottom: 2px;
+}
+.gift-card {
+  position: relative;
+  background: rgba(20,19,18,0.78);
+  border: 1px solid rgba(198,161,91,0.35);
+  border-radius: 2px;
+  padding: 18px 54px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+}
+.gift-bank {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #C6A15B;
+}
+.gift-nomor {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #F4F1EC;
+  letter-spacing: 1px;
+}
+.gift-nama,
+.gift-detail {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  color: #A79E90;
+  line-height: 1.5;
+}
+.gift-copy {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(198,161,91,0.4);
+  border-radius: 50%;
+  background: rgba(198,161,91,0.08);
+  color: #C6A15B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+.gift-copy:hover {
+  background: #C6A15B;
+  color: #0E0D0C;
+}
+.gift-copy svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.gift-copy.copied {
+  background: #C6A15B;
+  color: #0E0D0C;
+}
+
+@media (max-width: 480px) {
+  .cover h1 { font-size: 2.2rem; }
+  .cd-item { min-width: 64px; padding: 12px; }
+  .cd-item span { font-size: 1.2rem; }
+  .lb-nav { width: 38px; height: 38px; font-size: 1.5rem; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 }
