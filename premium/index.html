@@ -101,102 +101,11 @@
       <div class="rsvp-list" id="rsvpList"></div>
     </section>
 
-        // ===== WEDDING GIFT (opsional) =====
-    const giftSection = document.getElementById('giftSection');
-    const giftEl = document.getElementById('gift');
-
-    const copyIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="9" width="11" height="11" rx="2"/>
-        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-      </svg>
-    `;
-    const checkIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 12l5 5L20 6"/>
-      </svg>
-    `;
-
-    if (!undangan.gift) {
-      if (giftSection) giftSection.style.display = 'none';
-    } else {
-      const g = undangan.gift;
-      let html = '';
-
-      if (g.deskripsi) html += `<p class="gift-desc">${g.deskripsi}</p>`;
-
-      if (g.rekening && g.rekening.length) {
-        html += `<div class="gift-block"><p class="gift-label">Transfer Bank</p>`;
-        g.rekening.forEach(r => {
-          html += `
-            <div class="gift-card">
-              <span class="gift-bank">${r.bank}</span>
-              <span class="gift-nomor">${r.nomor}</span>
-              <span class="gift-nama">a.n. ${r.atasNama}</span>
-              <button class="gift-copy" data-copy="${r.nomor}" aria-label="Salin nomor">${copyIcon}</button>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
-
-      if (g.ewallet && g.ewallet.length) {
-        html += `<div class="gift-block"><p class="gift-label">E-Wallet</p>`;
-        g.ewallet.forEach(e => {
-          html += `
-            <div class="gift-card">
-              <span class="gift-bank">${e.nama}</span>
-              <span class="gift-nomor">${e.nomor}</span>
-              <span class="gift-nama">a.n. ${e.atasNama}</span>
-              <button class="gift-copy" data-copy="${e.nomor}" aria-label="Salin nomor">${copyIcon}</button>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
-
-      if (g.alamat) {
-        html += `
-          <div class="gift-block">
-            <p class="gift-label">Kirim Hadiah</p>
-            <div class="gift-card">
-              <span class="gift-nama" style="color:#F4F1EC;font-weight:500;">${g.alamat.nama}</span>
-              <span class="gift-detail">${g.alamat.detail}</span>
-              <button class="gift-copy" data-copy="${g.alamat.detail}" aria-label="Salin alamat">${copyIcon}</button>
-            </div>
-          </div>
-        `;
-      }
-
-      giftEl.innerHTML = html;
-
-      giftEl.querySelectorAll('.gift-copy').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const text = btn.getAttribute('data-copy');
-          const done = () => {
-            btn.innerHTML = checkIcon;
-            btn.classList.add('copied');
-            setTimeout(() => {
-              btn.innerHTML = copyIcon;
-              btn.classList.remove('copied');
-            }, 1600);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done).catch(() => {
-              alert('Salin manual: ' + text);
-            });
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); done(); }
-            catch (err) { alert('Salin manual: ' + text); }
-            document.body.removeChild(ta);
-          }
-        });
-      });
-    }
+    <!-- WEDDING GIFT (opsional) -->
+    <section class="babak snap" id="giftSection" data-bg="gift">
+      <h2 class="reveal">Wedding Gift</h2>
+      <div class="gift-wrap reveal" id="gift"></div>
+    </section>
 
     <!-- PENUTUP -->
     <section class="babak snap penutup" data-bg="penutup">
@@ -284,7 +193,7 @@
       });
     }
 
-    // ===== GALERI — LUXURY CAROUSEL =====
+    // GALERI — LUXURY CAROUSEL
     const galeriEl = document.getElementById('galeri');
     const dotsEl = document.getElementById('carouselDots');
     const countEl = document.getElementById('carouselCount');
@@ -387,7 +296,7 @@
       timelineEl.appendChild(div);
     });
 
-    // ===== RSVP & UCAPAN =====
+    // RSVP & UCAPAN
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpList = document.getElementById('rsvpList');
     const rsvpMsg = document.getElementById('rsvpMsg');
@@ -462,15 +371,28 @@
         });
     });
 
-    // ===== WEDDING GIFT (opsional) =====
+    // WEDDING GIFT (opsional)
     const giftSection = document.getElementById('giftSection');
     const giftEl = document.getElementById('gift');
+
+    const copyIcon = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="11" height="11" rx="2"/>
+        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+      </svg>
+    `;
+    const checkIcon = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12l5 5L20 6"/>
+      </svg>
+    `;
 
     if (!undangan.gift) {
       if (giftSection) giftSection.style.display = 'none';
     } else {
       const g = undangan.gift;
       let html = '';
+
       if (g.deskripsi) html += `<p class="gift-desc">${g.deskripsi}</p>`;
 
       if (g.rekening && g.rekening.length) {
@@ -481,7 +403,7 @@
               <span class="gift-bank">${r.bank}</span>
               <span class="gift-nomor">${r.nomor}</span>
               <span class="gift-nama">a.n. ${r.atasNama}</span>
-              <button class="gift-copy" data-copy="${r.nomor}">Salin Nomor</button>
+              <button class="gift-copy" data-copy="${r.nomor}" aria-label="Salin nomor">${copyIcon}</button>
             </div>
           `;
         });
@@ -496,7 +418,7 @@
               <span class="gift-bank">${e.nama}</span>
               <span class="gift-nomor">${e.nomor}</span>
               <span class="gift-nama">a.n. ${e.atasNama}</span>
-              <button class="gift-copy" data-copy="${e.nomor}">Salin Nomor</button>
+              <button class="gift-copy" data-copy="${e.nomor}" aria-label="Salin nomor">${copyIcon}</button>
             </div>
           `;
         });
@@ -507,10 +429,10 @@
         html += `
           <div class="gift-block">
             <p class="gift-label">Kirim Hadiah</p>
-            <div class="gift-card gift-alamat">
-              <span class="gift-nama">${g.alamat.nama}</span>
+            <div class="gift-card">
+              <span class="gift-nama" style="color:#F4F1EC;font-weight:500;">${g.alamat.nama}</span>
               <span class="gift-detail">${g.alamat.detail}</span>
-              <button class="gift-copy" data-copy="${g.alamat.detail}">Salin Alamat</button>
+              <button class="gift-copy" data-copy="${g.alamat.detail}" aria-label="Salin alamat">${copyIcon}</button>
             </div>
           </div>
         `;
@@ -521,13 +443,27 @@
       giftEl.querySelectorAll('.gift-copy').forEach(btn => {
         btn.addEventListener('click', () => {
           const text = btn.getAttribute('data-copy');
-          navigator.clipboard.writeText(text).then(() => {
-            const old = btn.textContent;
-            btn.textContent = 'Tersalin ✓';
-            setTimeout(() => btn.textContent = old, 1600);
-          }).catch(() => {
-            alert('Salin manual: ' + text);
-          });
+          const done = () => {
+            btn.innerHTML = checkIcon;
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.innerHTML = copyIcon;
+              btn.classList.remove('copied');
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => {
+              alert('Salin manual: ' + text);
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (err) { alert('Salin manual: ' + text); }
+            document.body.removeChild(ta);
+          }
         });
       });
     }
