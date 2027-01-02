@@ -79,7 +79,12 @@
       <p class="kecil reveal">Konfirmasi kehadiran dan kirim ucapan melalui form berikut:</p>
       <a id="rsvp" target="_blank" class="tombol reveal">Fill The Form</a>
     </section>
-
+        <!-- WEDDING GIFT (opsional) -->
+    <section class="babak snap" id="giftSection" data-bg="gift">
+      <h2 class="reveal">Wedding Gift</h2>
+      <div class="gift-wrap reveal" id="gift"></div>
+    </section>
+    
     <!-- PENUTUP -->
     <section class="babak snap penutup" data-bg="penutup">
       <div class="gold-line reveal"></div>
@@ -164,6 +169,80 @@
           ${ev.maps ? `<a class="event-maps" href="${ev.maps}" target="_blank">View Map</a>` : ''}
         `;
         eventEl.appendChild(div);
+      });
+    }
+        // ===== WEDDING GIFT (opsional) =====
+    const giftSection = document.getElementById('giftSection');
+    const giftEl = document.getElementById('gift');
+
+    if (!undangan.gift) {
+      // Kalau data gift tidak ada, sembunyikan babak
+      if (giftSection) giftSection.style.display = 'none';
+    } else {
+      const g = undangan.gift;
+
+      let html = '';
+      if (g.deskripsi) {
+        html += `<p class="gift-desc">${g.deskripsi}</p>`;
+      }
+
+      if (g.rekening && g.rekening.length) {
+        html += `<div class="gift-block"><p class="gift-label">Transfer Bank</p>`;
+        g.rekening.forEach(r => {
+          html += `
+            <div class="gift-card">
+              <span class="gift-bank">${r.bank}</span>
+              <span class="gift-nomor">${r.nomor}</span>
+              <span class="gift-nama">a.n. ${r.atasNama}</span>
+              <button class="gift-copy" data-copy="${r.nomor}">Salin Nomor</button>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (g.ewallet && g.ewallet.length) {
+        html += `<div class="gift-block"><p class="gift-label">E-Wallet</p>`;
+        g.ewallet.forEach(e => {
+          html += `
+            <div class="gift-card">
+              <span class="gift-bank">${e.nama}</span>
+              <span class="gift-nomor">${e.nomor}</span>
+              <span class="gift-nama">a.n. ${e.atasNama}</span>
+              <button class="gift-copy" data-copy="${e.nomor}">Salin Nomor</button>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (g.alamat) {
+        html += `
+          <div class="gift-block">
+            <p class="gift-label">Kirim Hadiah</p>
+            <div class="gift-card gift-alamat">
+              <span class="gift-nama">${g.alamat.nama}</span>
+              <span class="gift-detail">${g.alamat.detail}</span>
+              <button class="gift-copy" data-copy="${g.alamat.detail}">Salin Alamat</button>
+            </div>
+          </div>
+        `;
+      }
+
+      giftEl.innerHTML = html;
+
+      // tombol salin
+      giftEl.querySelectorAll('.gift-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          navigator.clipboard.writeText(text).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Tersalin ✓';
+            setTimeout(() => btn.textContent = old, 1600);
+          }).catch(() => {
+            alert('Salin manual: ' + text);
+          });
+        });
       });
     }
 
