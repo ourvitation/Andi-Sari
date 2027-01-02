@@ -74,6 +74,23 @@ const undangan = {
   musik: "../assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
   rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
+    // ===== WEDDING GIFT (opsional) =====
+  // Hapus / kosongkan blok ini kalau tidak ingin menampilkan amplop digital
+  gift: {
+    judul: "Wedding Gift",
+    deskripsi: "Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan kasih Anda, Anda dapat mengirimkan melalui:",
+    rekening: [
+      { bank: "BCA", nomor: "1234567890", atasNama: "Andi Pratama" },
+      { bank: "Mandiri", nomor: "0987654321", atasNama: "Sari Lestari" }
+    ],
+    ewallet: [
+      { nama: "GoPay / OVO / DANA", nomor: "081234567890", atasNama: "Andi Pratama" }
+    ],
+    alamat: {
+      nama: "Andi Pratama",
+      detail: "Jl. Merdeka No. 10, Jakarta Pusat 10110"
+    }
+  },
 
   timeline: [
     { tanggal: "2023-06-01", judul: "Pertama Bertemu", cerita: "Kami bertemu di kampus..." },
@@ -81,3 +98,83 @@ const undangan = {
     { tanggal: "2026-12-20", judul: "Menikah", cerita: "Kami memutuskan untuk bersama selamanya." }
   ]
 };
+/* ===== WEDDING GIFT (opsional) ===== */
+.gift-wrap {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.gift-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #D9D0C0;
+  margin-bottom: 4px;
+}
+.gift-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gift-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #C6A15B;
+  margin-bottom: 2px;
+}
+.gift-card {
+  position: relative;
+  background: rgba(20,19,18,0.78);
+  border: 1px solid rgba(198,161,91,0.35);
+  border-radius: 2px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+}
+.gift-bank {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #C6A15B;
+}
+.gift-nomor {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #F4F1EC;
+  letter-spacing: 1px;
+}
+.gift-nama,
+.gift-detail {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  color: #A79E90;
+  line-height: 1.5;
+}
+.gift-copy {
+  margin-top: 10px;
+  align-self: center;
+  padding: 8px 20px;
+  border: 1px solid #C6A15B;
+  border-radius: 0;
+  background: transparent;
+  color: #C6A15B;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.gift-copy:hover { background: #C6A15B; color: #0E0D0C; }
