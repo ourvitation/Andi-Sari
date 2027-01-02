@@ -542,3 +542,141 @@ body.lb-open { overflow: hidden; }
   .lb-prev { left: 8px; }
   .lb-next { right: 8px; }
 }
+/* ===== RSVP & UCAPAN ===== */
+.rsvp-stats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.rsvp-stat {
+  background: rgba(20,19,18,0.65);
+  border: 1px solid rgba(198,161,91,0.35);
+  padding: 10px 16px;
+  min-width: 76px;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+.rsvp-stat strong {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.3rem;
+  color: #C6A15B;
+}
+.rsvp-stat span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #B8AFA2;
+}
+
+.rsvp-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 auto 24px;
+}
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  padding: 12px 14px;
+  border: 1px solid rgba(198,161,91,0.35);
+  background: rgba(20,19,18,0.6);
+  color: #F4F1EC;
+  border-radius: 0;
+  outline: none;
+  resize: vertical;
+}
+.rsvp-form input::placeholder,
+.rsvp-form textarea::placeholder { color: #8a8174; }
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  border-color: #C6A15B;
+}
+.rsvp-form button.tombol { cursor: pointer; }
+
+.rsvp-msg {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #C6A15B;
+  min-height: 1.2em;
+}
+
+.rsvp-list {
+  width: 100%;
+  max-width: 420px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px;
+  margin: 0 auto;
+  scrollbar-width: thin;
+}
+.rsvp-list::-webkit-scrollbar { width: 4px; }
+.rsvp-list::-webkit-scrollbar-thumb { background: rgba(198,161,91,0.4); }
+
+.rsvp-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(20,19,18,0.65);
+  border: 1px solid rgba(198,161,91,0.25);
+  padding: 12px 14px;
+  border-radius: 2px;
+  text-align: left;
+}
+.rsvp-avatar {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #C6A15B;
+  color: #0E0D0C;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.rsvp-body { flex: 1; min-width: 0; }
+.rsvp-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #F4F1EC;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rsvp-status {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.rsvp-status.hadir { background: rgba(120,170,120,0.2); color: #9fd89f; }
+.rsvp-status.tidak-hadir { background: rgba(200,100,100,0.2); color: #e0a0a0; }
+.rsvp-status.masih-ragu { background: rgba(200,170,90,0.2); color: #e0c890; }
+.rsvp-text {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #C9C0B0;
+  margin: 4px 0;
+}
+.rsvp-time {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.68rem;
+  color: #8a8174;
+}
