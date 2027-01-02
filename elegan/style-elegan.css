@@ -476,3 +476,61 @@ body:not(.terbuka) { overflow: hidden; }
   border-radius: 50%; font-size: 1.8rem; line-height: 1; cursor: pointer;
 }
 .lb-p
+/* ===== FONT ELEGAN — BODONI / ITALIANA / TENOR ===== */
+body,
+.babak,
+.mempelai-card .detail,
+.event-tgl,
+.event-jam,
+.event-tempat,
+.event-alamat,
+.timeline-item p,
+.tombol {
+  font-family: 'Tenor Sans', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.cover h1,
+.cover .tamu,
+.mempelai-card h3,
+.event-nama,
+.cd-item span,
+.footer-nama,
+.babak h2 {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cover .subtitle,
+.cover .tanggal,
+.cover .kepada,
+.quote,
+.quote-sumber,
+.mempelai-label,
+.mempelai-card .panggilan,
+.cd-item small,
+.footer,
+.film-wrap::after,
+.showcase-slide figcaption {
+  font-family: 'Italiana', serif;
+  letter-spacing: 2px;
+}
+
+/* Judul babak lebih tegas */
+.babak h2 {
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+/* Nama di cover: sedikit lebih besar & tegas */
+.cover h1 {
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+/* Quote makin editorial */
+.quote {
+  font-size: 1.45rem;
+  line-height: 1.8;
+}
