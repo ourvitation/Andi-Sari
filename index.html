@@ -28,7 +28,6 @@
     </div>
   </div>
 
-  <!-- ISI UNDANGAN (BUKU CERITA) -->
   <main class="buku" id="buku">
     <section class="babak snap" data-bg="quote">
       <div class="reveal">
@@ -53,7 +52,7 @@
       <div class="event-wrap" id="event"></div>
     </section>
 
-        <section class="babak snap">
+    <section class="babak snap">
       <h2 class="reveal">Galeri</h2>
       <div class="film-wrap reveal">
         <div class="film-holes top"></div>
@@ -67,7 +66,7 @@
       <div class="timeline" id="timeline"></div>
     </section>
 
-        <section class="babak snap" data-bg="rsvp">
+    <section class="babak snap" data-bg="rsvp">
       <h2 class="reveal">RSVP &amp; Ucapan</h2>
 
       <div class="rsvp-stats reveal">
@@ -103,7 +102,6 @@
     <audio id="musik" loop></audio>
   </main>
 
-  <!-- LIGHTBOX GALERI -->
   <div class="lightbox" id="lightbox">
     <button class="lb-close" id="lbClose">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev">‹</button>
@@ -118,14 +116,12 @@
     document.getElementById('nama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('footerNama').textContent = `${undangan.namaPria} & ${undangan.namaWanita}`;
     document.getElementById('tanggal').textContent = new Date(undangan.tanggal).toLocaleDateString('id-ID', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-    document.getElementById('rsvp').href = undangan.rsvpLink;
 
     if (undangan.quote) {
       document.getElementById('quote').textContent = undangan.quote;
       document.getElementById('quoteSumber').textContent = undangan.quoteSumber || '';
     }
 
-    // ===== NAMA TAMU =====
     const params = new URLSearchParams(window.location.search);
     const tamu = params.get('to');
     if (tamu) document.getElementById('tamu').textContent = decodeURIComponent(tamu);
@@ -161,39 +157,39 @@
       mempelaiEl.appendChild(div);
     });
 
-    // ===== EVENT & LOKASI =====
-const eventEl = document.getElementById('event');
-if (undangan.event && eventEl) {
-  undangan.event.forEach(ev => {
-    const div = document.createElement('div');
-    div.className = 'event-card reveal';
-    div.innerHTML = `
-      <h3 class="event-nama">${ev.nama}</h3>
-      <div class="event-line"></div>
-      <p class="event-tgl">${ev.tanggal}</p>
-      <p class="event-jam">Pukul: ${ev.jam}</p>
-      <div class="event-line"></div>
-      <div class="event-icon">
-        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
-          <circle cx="12" cy="10" r="2.5"/>
-        </svg>
-      </div>
-      <p class="event-tempat">${ev.tempat}</p>
-      <p class="event-alamat">${ev.alamat}</p>
-      ${ev.maps ? `<a class="event-maps" href="${ev.maps}" target="_blank">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
-          <circle cx="12" cy="10" r="2.5"/>
-        </svg>
-        Google Maps
-      </a>` : ''}
-    `;
-    eventEl.appendChild(div);
-  });
-} else if (eventEl) {
-  eventEl.innerHTML = `<div class="card reveal"><p>${undangan.lokasi}</p></div>`;
-}
+    // ===== EVENT =====
+    const eventEl = document.getElementById('event');
+    if (undangan.event && eventEl) {
+      undangan.event.forEach(ev => {
+        const div = document.createElement('div');
+        div.className = 'event-card reveal';
+        div.innerHTML = `
+          <h3 class="event-nama">${ev.nama}</h3>
+          <div class="event-line"></div>
+          <p class="event-tgl">${ev.tanggal}</p>
+          <p class="event-jam">Pukul: ${ev.jam}</p>
+          <div class="event-line"></div>
+          <div class="event-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </div>
+          <p class="event-tempat">${ev.tempat}</p>
+          <p class="event-alamat">${ev.alamat}</p>
+          ${ev.maps ? `<a class="event-maps" href="${ev.maps}" target="_blank">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            Google Maps
+          </a>` : ''}
+        `;
+        eventEl.appendChild(div);
+      });
+    } else if (eventEl) {
+      eventEl.innerHTML = `<div class="card reveal"><p>${undangan.lokasi}</p></div>`;
+    }
 
     // ===== GALERI + LIGHTBOX =====
     const galeriEl = document.getElementById('galeri');
@@ -205,7 +201,6 @@ if (undangan.event && eventEl) {
       img.className = 'galeri-img';
       img.addEventListener('click', () => openLightbox(idx));
       galeriEl.appendChild(img);
-      img.style.transitionDelay = (idx * 0.12) + 's';
     });
 
     const lightbox = document.getElementById('lightbox');
@@ -263,80 +258,8 @@ if (undangan.event && eventEl) {
       `;
       timelineEl.appendChild(div);
     });
-        // ===== RSVP & UCAPAN =====
-    const rsvpForm = document.getElementById('rsvpForm');
-    const rsvpList = document.getElementById('rsvpList');
-    const rsvpMsg = document.getElementById('rsvpMsg');
-    const statTotal = document.getElementById('statTotal');
-    const statHadir = document.getElementById('statHadir');
-    const statTidak = document.getElementById('statTidak');
-    const statTamu = document.getElementById('statTamu');
 
-    function renderRSVP(data) {
-      const hadir = data.filter(d => (d.kehadiran || '').toLowerCase() === 'hadir');
-      const tidak = data.filter(d => (d.kehadiran || '').toLowerCase() === 'tidak hadir');
-      const totalTamu = hadir.reduce((sum, d) => sum + (parseInt(d.jumlah) || 1), 0);
-
-      statTotal.textContent = data.length;
-      statHadir.textContent = hadir.length;
-      statTidak.textContent = tidak.length;
-      statTamu.textContent = totalTamu;
-
-      rsvpList.innerHTML = '';
-      data.forEach(d => {
-        if (!d.nama && !d.ucapan) return;
-        const div = document.createElement('div');
-        div.className = 'rsvp-item';
-        const initial = (d.nama || '?').charAt(0).toUpperCase();
-        const statusClass = (d.kehadiran || '').toLowerCase().replace(' ', '-');
-        div.innerHTML = `
-          <div class="rsvp-avatar">${initial}</div>
-          <div class="rsvp-body">
-            <p class="rsvp-name">${d.nama || 'Tamu'} <span class="rsvp-status ${statusClass}">${d.kehadiran || ''}</span></p>
-            <p class="rsvp-text">${d.ucapan || ''}</p>
-            <p class="rsvp-time">${d.timestamp ? new Date(d.timestamp).toLocaleString('id-ID') : ''}</p>
-          </div>
-        `;
-        rsvpList.appendChild(div);
-      });
-    }
-
-    function loadRSVP() {
-      if (!undangan.rsvpApi) return;
-      fetch(undangan.rsvpApi)
-        .then(res => res.json())
-        .then(data => renderRSVP(data))
-        .catch(() => {});
-    }
-    loadRSVP();
-
-    rsvpForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const payload = {
-        nama: document.getElementById('rsvpNama').value.trim(),
-        kehadiran: document.getElementById('rsvpHadir').value,
-        jumlah: document.getElementById('rsvpJumlah').value,
-        ucapan: document.getElementById('rsvpUcapan').value.trim()
-      };
-      if (!payload.nama || !payload.kehadiran) return;
-
-      rsvpMsg.textContent = 'Mengirim...';
-      fetch(undangan.rsvpApi, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      })
-        .then(res => res.json())
-        .then(() => {
-          rsvpMsg.textContent = 'Terima kasih! Ucapan Anda sudah terkirim 🙏';
-          rsvpForm.reset();
-          loadRSVP();
-          setTimeout(() => rsvpMsg.textContent = '', 4000);
-        })
-        .catch(() => {
-          rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
-        });
-    });    // ===== RSVP & UCAPAN =====
+    // ===== RSVP & UCAPAN =====
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpList = document.getElementById('rsvpList');
     const rsvpMsg = document.getElementById('rsvpMsg');
@@ -410,6 +333,7 @@ if (undangan.event && eventEl) {
           rsvpMsg.textContent = 'Gagal mengirim. Coba lagi ya.';
         });
     });
+
     // ===== BUKA UNDANGAN =====
     document.getElementById('buka').onclick = () => {
       const cover = document.getElementById('cover');
