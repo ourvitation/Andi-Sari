@@ -47,7 +47,6 @@ const undangan = {
     quote: "../assets/foto5.jpg",
     countdown: "../assets/foto7.jpg",
     event: "../assets/foto4.jpg",
-    lokasi: "../assets/foto6.jpg",
     timeline: "../assets/foto10.jpg",
     rsvp: "../assets/foto8.jpg",
     penutup: "../assets/foto9.jpg"
@@ -74,8 +73,7 @@ const undangan = {
 
   musik: "../assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
-  rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
-    rsvpApi: "https://script.google.com/macros/s/AKfycbxNB9GCjazI1-y_Yd6tywBGJ-8lOa2Em9u5ovrvO0eLZ63T3Wy5TV3e_KD7JJ2N45lm1Q/exec",
+  rsvpApi: "https://script.google.com/macros/s/AKfycbxNB9GCjazI1-y_Yd6tywBGJ-8lOa2Em9u5ovrvO0eLZ63T3Wy5TV3e_KD7JJ2N45lm1Q/exec",
 
   gift: {
     judul: "Wedding Gift",
@@ -92,6 +90,7 @@ const undangan = {
       detail: "Jl. Merdeka No. 10, Jakarta Pusat 10110"
     }
   },
+
   timeline: [
     { tanggal: "2023-06-01", judul: "Pertama Bertemu", cerita: "Kami bertemu di kampus..." },
     { tanggal: "2024-01-15", judul: "Mulai Menjalin", cerita: "Setelah setahun berteman..." },
