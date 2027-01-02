@@ -69,7 +69,7 @@ const undangan = {
     "../assets/foto9.jpg",
     "../assets/foto10.jpg",
     "../assets/foto11.jpg",
-    "..assets/foto12.jpg"
+    "../assets/foto12.jpg"
   ],
 
   musik: "../assets/musik.mp3",
