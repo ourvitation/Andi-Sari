@@ -73,9 +73,11 @@ const undangan = {
 
   musik: "../assets/musik.mp3",
   ucapan: "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara pernikahan kami.",
-    rsvpLink: "https://docs.google.com/forms/d/e/XXXXX/viewform",
+
+  // URL Apps Script RSVP (dari Deploy Web App)
   rsvpApi: "https://script.google.com/macros/s/AKfycbxNB9GCjazI1-y_Yd6tywBGJ-8lOa2Em9u5ovrvO0eLZ63T3Wy5TV3e_KD7JJ2N45lm1Q/exec",
 
+  // Opsional: hapus blok gift ini kalau tidak ingin menampilkan Wedding Gift
   gift: {
     judul: "Wedding Gift",
     deskripsi: "Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan kasih Anda, Anda dapat mengirimkan melalui:",
