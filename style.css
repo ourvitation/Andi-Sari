@@ -908,3 +908,84 @@ body.tema-mono .event-card {
   margin-left: -60px;
   margin-bottom: 4px;
 }
+/* ===== GALERI FILM STRIP ===== */
+.film-wrap {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0;
+  background: #141414;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* Lubang perforasi atas & bawah */
+.film-holes {
+  height: 22px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0 14px,
+      #F2F0EC 14px 24px,
+      transparent 24px 38px
+    );
+  background-size: 38px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.85;
+}
+.film-holes.top { border-bottom: 1px solid #2a2a2a; }
+.film-holes.bottom { border-top: 1px solid #2a2a2a; }
+
+/* Rel foto */
+.galeri {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px;
+  scrollbar-width: none;
+  background: #141414;
+}
+.galeri::-webkit-scrollbar { display: none; }
+
+.galeri img {
+  flex: 0 0 auto;
+  width: 200px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 2px;
+  scroll-snap-align: center;
+  cursor: zoom-in;
+  filter: grayscale(1) contrast(1.08) brightness(0.98);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  transition: transform 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid #2a2a2a;
+}
+.galeri img:hover {
+  transform: scale(1.04);
+  filter: grayscale(1) contrast(1.12) brightness(1.02);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.7);
+}
+
+/* Efek "frame film" di tiap foto */
+.galeri img:nth-child(odd) { transform: rotate(-0.4deg); }
+.galeri img:nth-child(even) { transform: rotate(0.4deg); }
+.galeri img:hover:nth-child(odd),
+.galeri img:hover:nth-child(even) { transform: rotate(0deg) scale(1.04); }
+
+/* Hint geser */
+.film-wrap::after {
+  content: 'geser  →';
+  position: absolute;
+  right: 14px;
+  bottom: 28px;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: rgba(245,243,240,0.65);
+  text-transform: uppercase;
+  pointer-events: none;
+}
